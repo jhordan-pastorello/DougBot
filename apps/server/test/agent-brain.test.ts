@@ -119,6 +119,7 @@ test("agent brain: defaults, who may, a plan that leaves whom it answers as it w
     ["grok", false, "no_computer"],
     ["antigravity", false, "no_computer"],
     ["devin", false, "no_computer"],
+    ["kiro", false, "no_computer"],
   ]);
   expect(fresh.options.find((o) => o.kind === "claude_code")?.models.map((m) => m.value)).toEqual([
     "fable",

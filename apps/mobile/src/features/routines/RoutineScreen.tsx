@@ -639,6 +639,8 @@ function planLabelForKind(t: ReturnType<typeof useTranslation>["t"], kind: Routi
       return planLabel(t, "gemini");
     case "devin":
       return planLabel(t, "devin");
+    case "kiro":
+      return planLabel(t, "kiro");
     default:
       return t("brain.model");
   }

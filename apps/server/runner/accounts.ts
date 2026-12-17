@@ -86,10 +86,12 @@ import {
   DEVIN_BIN,
   GROK_BIN,
   isExecutable,
+  KIRO_BIN,
   OPENCODE_BIN,
   parseAgyModels,
   parseDevinModels,
   parseGrokModels,
+  parseKiroModels,
   resolveCommand,
 } from "./executors";
 import { readSmallJson, writeJson } from "./json-file";
@@ -186,6 +188,7 @@ const LABEL: Record<AccountKind, string> = {
   grok: "Grok Build",
   antigravity: "The Antigravity CLI",
   devin: "The Devin CLI",
+  kiro: "The Kiro CLI",
 };
 /** Cursor's CLI keeps its config in `CURSOR_CONFIG_DIR` (cursor.com/docs/cli/reference/configuration). */
 const ENV_VAR: Record<AccountKind, string> = {
@@ -200,6 +203,9 @@ const ENV_VAR: Record<AccountKind, string> = {
   antigravity: "HOME",
   // Its sign-in (`devin/credentials.toml`), sessions and logs; `accountEnv` puts its config there too.
   devin: "XDG_DATA_HOME",
+  // The CLI keeps its sign-in (`data.sqlite3`) under the home's data folder (macOS: `~/Library/Application Support`,
+  // which only `HOME` moves; Linux: `XDG_DATA_HOME`): the account's folder is its whole home (docs/adr/doug-0171).
+  kiro: "HOME",
 };
 const LOGIN_ARGS: Record<AccountKind, string[]> = {
   claude_code: ["auth", "login"],
@@ -213,6 +219,9 @@ const LOGIN_ARGS: Record<AccountKind, string[]> = {
   antigravity: ["acp", "--login"],
   // Devin's page, then the code it shows pasted back; never its background daemon, which every account here would share.
   devin: ["auth", "--process-model", "in-process", "login", "--force-manual-token-flow"],
+  // The device code: the person approves it on AWS's page from any device, nothing listens on the computer. No
+  // `--license`: it would ask for an identity provider; Builder ID is what it signs in to without one.
+  kiro: ["login", "--use-device-flow"],
 };
 const STATUS_ARGS: Record<AccountKind, string[]> = {
   claude_code: ["auth", "status", "--json"],
@@ -225,6 +234,8 @@ const STATUS_ARGS: Record<AccountKind, string[]> = {
   antigravity: ["models"],
   // "Not logged in." when signed out; anything else names the account.
   devin: ["auth", "--process-model", "in-process", "status"],
+  // `whoami` exits 1 with "Not logged in" when signed out; `--format json` names the account.
+  kiro: ["whoami", "--format", "json"],
 };
 const LOGOUT_ARGS: Record<AccountKind, string[]> = {
   claude_code: ["auth", "logout"],
@@ -235,6 +246,7 @@ const LOGOUT_ARGS: Record<AccountKind, string[]> = {
   // `/logout`, answered by the CLI itself in print mode; deleting the folder ends the sign-in anyway.
   antigravity: ["-p", "/logout"],
   devin: ["auth", "--process-model", "in-process", "logout"],
+  kiro: ["logout"],
 };
 /** Each CLI's executable (Cursor's was `cursor-agent` before it was renamed). */
 const COMMAND: Record<AccountKind, string> = {
@@ -245,6 +257,7 @@ const COMMAND: Record<AccountKind, string> = {
   grok: GROK_BIN,
   antigravity: AGY_BIN,
   devin: DEVIN_BIN,
+  kiro: KIRO_BIN,
 };
 
 /**
@@ -277,6 +290,7 @@ export const ACCOUNT_MISSING_MESSAGE: Record<AccountKind, string> = {
     "The Gemini account chosen for this agent isn't on this computer anymore. Choose another account in the agent's settings, or add it again.",
   devin:
     "The Devin account chosen for this agent isn't on this computer anymore. Choose another account in the agent's settings, or add it again.",
+  kiro: "The Kiro account chosen for this agent isn't on this computer anymore. Choose another account in the agent's settings, or add it again.",
 };
 
 /**
@@ -286,7 +300,7 @@ export const ACCOUNT_MISSING_MESSAGE: Record<AccountKind, string> = {
  * every other `AGY_` switch (it gets only `AGY_QUIET_ENV`'s).
  */
 const STRAY_SIGN_IN =
-  /^(ANTHROPIC_(API_KEY|AUTH_TOKEN|BASE_URL)|CLAUDE_CODE_(OAUTH_TOKEN|USE_\w+|\w+_FILE_DESCRIPTOR)|OPENAI_API_KEY|CODEX_API_KEY|CURSOR_API_KEY|OPENCODE_API_KEY|OPENCODE_AUTH_CONTENT|XAI_API_KEY|GROK_\w+|WINDSURF_API_KEY|DEVIN_\w+|GEMINI_API_KEY|GOOGLE_API_KEY|GOOGLE_GEMINI_BASE_URL|GOOGLE_GENAI_\w+|AGY_\w+)$/;
+  /^(ANTHROPIC_(API_KEY|AUTH_TOKEN|BASE_URL)|CLAUDE_CODE_(OAUTH_TOKEN|USE_\w+|\w+_FILE_DESCRIPTOR)|OPENAI_API_KEY|CODEX_API_KEY|CURSOR_API_KEY|OPENCODE_API_KEY|OPENCODE_AUTH_CONTENT|XAI_API_KEY|GROK_\w+|WINDSURF_API_KEY|DEVIN_\w+|KIRO_\w+|GEMINI_API_KEY|GOOGLE_API_KEY|GOOGLE_GEMINI_BASE_URL|GOOGLE_GENAI_\w+|AGY_\w+)$/;
 /**
  * Google Cloud's own sign-ins (Application Default Credentials, gcloud's config, Vertex's project): kept out of the
  * Antigravity CLI only, since an agent on another CLI may deploy to Google Cloud with them.
@@ -347,6 +361,17 @@ export function accountEnv(
       env.APPDATA = dir;
       env.LOCALAPPDATA = dir;
     }
+  }
+  if (kind === "kiro") {
+    // The account's folder is the whole home: Kiro's sign-in (`kiro-cli/data.sqlite3`, a file, never the keychain),
+    // its config (`KIRO_HOME`: settings, MCP servers, steering, agents) and its caches, never the person's own. On
+    // Linux its data folder follows `XDG_DATA_HOME`; on macOS only `HOME` moves it (docs/adr/doug-0171).
+    env.XDG_CONFIG_HOME = path.join(dir, ".config");
+    env.XDG_CACHE_HOME = path.join(dir, ".cache");
+    env.XDG_DATA_HOME = path.join(dir, ".local", "share");
+    env.XDG_STATE_HOME = path.join(dir, ".local", "state");
+    env.KIRO_HOME = path.join(dir, ".kiro");
+    if (platform === "win32") agyWindowsHome(env, dir);
   }
   if (kind === "antigravity") {
     // Everything Go and the CLI keep under the home stays in the account's folder; no D-Bus session, so the CLI
@@ -1399,6 +1424,56 @@ export function parseDevinStatus(
 /** Where the Devin CLI keeps an account's sign-in in its folder (`XDG_DATA_HOME`, or `APPDATA` on Windows). */
 export const devinCredentialsIn = (dir: string) => path.join(dir, "devin", "credentials.toml");
 
+/**
+ * The Kiro CLI's device sign-in (`kiro-cli login --use-device-flow`, 3.11.1): "Code: XKZW-BDQG" and "Open this URL:
+ * https://view.awsapps.com/start/#/device?user_code=XKZW-BDQG". The first https URL on AWS's or Kiro's pages; the code
+ * is the URL's own `user_code`, else the "Code:" line.
+ */
+export function parseKiroLogin(output: string, final = false): { url: string; userCode?: string } | null {
+  const text = stripAnsi(output);
+  const first = urlsIn(
+    text,
+    (h) =>
+      hostIs(h, "awsapps.com") || hostIs(h, "amazonaws.com") || hostIs(h, "aws.amazon.com") || hostIs(h, "kiro.dev"),
+    final,
+  )[0];
+  if (!first) return null;
+  let userCode: string | undefined;
+  try {
+    userCode = new URL(first.url).searchParams.get("user_code") ?? undefined;
+  } catch {
+    // the URL was checked above
+  }
+  userCode ??= /\bCode:\s*([A-Z0-9]{4}-[A-Z0-9]{4,6})\b/.exec(text)?.[1];
+  return { url: first.url, ...(userCode && /^[A-Z0-9-]{4,16}$/.test(userCode) ? { userCode } : {}) };
+}
+
+/**
+ * `kiro-cli whoami --format json`: signed in when it exits 0 and names an account (a line of JSON, then a profile in
+ * plain text); signed out when it says so ("Not logged in", exit 1, `{"account":null}`). Anything else (it didn't
+ * finish, failed) says nothing for sure.
+ */
+export function parseKiroStatus(status: number | null, output: string): Omit<RunnerAccountInfo, "id" | "kind"> {
+  const text = stripAnsi(output);
+  if (/not (?:logged|signed) in|not authenticated|log ?in (?:required|first)|"account"\s*:\s*null/i.test(text)) {
+    return { loggedIn: false };
+  }
+  if (status !== 0) return { loggedIn: false, statusUnknown: true };
+  const line = text.split("\n").find((l) => l.trim().startsWith("{"));
+  let json: unknown;
+  try {
+    json = line ? JSON.parse(line) : undefined;
+  } catch {
+    json = undefined;
+  }
+  if (typeof json !== "object" || json === null || Array.isArray(json)) return { loggedIn: false, statusUnknown: true };
+  const email = (json as Record<string, unknown>).email;
+  return {
+    loggedIn: true,
+    ...(typeof email === "string" && email.length <= 254 && EMAIL.test(email) ? { email } : {}),
+  };
+}
+
 /** Cursor's sign-in link (`agent login` with `NO_OPEN_BROWSER`): the first complete https URL on cursor.com. */
 export function parseCursorLoginUrl(output: string, final = false): string | null {
   return urlsIn(stripAnsi(output), (h) => hostIs(h, "cursor.com") || hostIs(h, "cursor.sh"), final)[0]?.url ?? null;
@@ -2092,13 +2167,15 @@ export class AccountManager {
           ? parseCodexLogin(login.output, final)
           : kind === "grok"
             ? parseGrokLogin(login.output, final)
-            : kind === "antigravity"
-              ? toUrl(parseAgyLoginUrl(login.output, final))
-              : kind === "devin"
-                ? toUrl(parseDevinLoginUrl(login.output, final))
-                : kind === "cursor"
-                  ? toUrl(parseCursorLoginUrl(login.output, final))
-                  : toUrl(parseClaudeLoginUrl(this.shown(login), final));
+            : kind === "kiro"
+              ? parseKiroLogin(login.output, final)
+              : kind === "antigravity"
+                ? toUrl(parseAgyLoginUrl(login.output, final))
+                : kind === "devin"
+                  ? toUrl(parseDevinLoginUrl(login.output, final))
+                  : kind === "cursor"
+                    ? toUrl(parseCursorLoginUrl(login.output, final))
+                    : toUrl(parseClaudeLoginUrl(this.shown(login), final));
       let done = false;
       const finish = (v: { url: string; userCode?: string } | null) => {
         if (done) return;
@@ -2812,7 +2889,9 @@ export class AccountManager {
               ? parseAgyStatus(r.status, `${r.stdout}\n${r.stderr}`, agyAuthOf(dir))
               : kind === "devin"
                 ? parseDevinStatus(r.status, `${r.stdout}\n${r.stderr}`, existsSync(devinCredentialsIn(dir)))
-                : parseCodexStatus(r.status, `${r.stdout}\n${r.stderr}`);
+                : kind === "kiro"
+                  ? parseKiroStatus(r.status, `${r.stdout}\n${r.stderr}`)
+                  : parseCodexStatus(r.status, `${r.stdout}\n${r.stderr}`);
     // Codex says which account only in its sign-in's claims.
     if (kind === "codex" && status.loggedIn) {
       Object.assign(status, codexIdentity(readSmallJson(path.join(dir, CODEX_AUTH_FILE), MAX_CODEX_AUTH_CHARS)));
@@ -2822,6 +2901,9 @@ export class AccountManager {
     if (kind === "grok" && status.loggedIn) this.keepGrokModels(parseGrokModels(r.stdout));
     if (kind === "devin" && r.status !== null) {
       this.keepDevinModels(id, status.loggedIn && !refused ? await this.devinModelsOf(dir) : []);
+    }
+    if (kind === "kiro" && r.status !== null) {
+      this.keepKiroModels(id, status.loggedIn && !refused ? await this.kiroModelsOf(dir) : []);
     }
     // Timed out, or didn't start.
     const unknown = r.status === null ? { statusUnknown: true as const } : {};
@@ -2893,6 +2975,44 @@ export class AccountManager {
   devinModels(): CursorModelInfo[] {
     const out: CursorModelInfo[] = [];
     for (const list of [...this.devinListed.values()].sort((a, b) => b.length - a.length)) {
+      for (const m of list) if (!out.some((x) => x.id === m.id)) out.push(m);
+    }
+    return out.slice(0, 60);
+  }
+
+  /** What each signed-in Kiro account's `kiro-cli chat --list-models` last listed, by account. */
+  private readonly kiroListed = new Map<string, CursorModelInfo[]>();
+
+  /** One Kiro account's models (`kiro-cli chat --list-models --format json`), none when it can't tell. */
+  private async kiroModelsOf(dir: string): Promise<CursorModelInfo[]> {
+    const r = await runCli(
+      this.command("kiro"),
+      ["chat", "--list-models", "--format", "json"],
+      this.env("kiro", dir),
+      this.opts.statusTimeoutMs ?? STATUS_TIMEOUT_MS,
+    ).catch(() => null);
+    return r?.status === 0 ? parseKiroModels(r.stdout) : [];
+  }
+
+  private keepKiroModels(id: string, models: CursorModelInfo[]) {
+    const before = JSON.stringify(this.kiroListed.get(id) ?? []);
+    if (models.length) this.kiroListed.set(id, models);
+    else this.kiroListed.delete(id);
+    if (before === JSON.stringify(models)) return;
+    try {
+      this.opts.onModels?.();
+    } catch {
+      // an observer never breaks the manager
+    }
+  }
+
+  /**
+   * The models this computer's signed-in Kiro accounts offer, each once, the account that lists most first: what
+   * `hello.executors.kiro.models` carries (the CLI's own sign-in thinks for no agent here).
+   */
+  kiroModels(): CursorModelInfo[] {
+    const out: CursorModelInfo[] = [];
+    for (const list of [...this.kiroListed.values()].sort((a, b) => b.length - a.length)) {
       for (const m of list) if (!out.some((x) => x.id === m.id)) out.push(m);
     }
     return out.slice(0, 60);
@@ -3016,6 +3136,7 @@ export class AccountManager {
     if (login?.state === "waiting") return this.cancel(id);
     if (kind === "antigravity") this.keepAgyModels(id, []);
     if (kind === "devin") this.keepDevinModels(id, []);
+    if (kind === "kiro") this.keepKiroModels(id, []);
     const dir = this.dirOf(kind, id);
     const markers = () =>
       Promise.all([
@@ -3413,8 +3534,14 @@ export class AccountManager {
     const probe = { command: this.command(target.kind, Boolean(own)), cwd: target.cwd, env: target.env, ...limits };
     // Cursor's CLI reports no plan usage: its turns' `usage` is all there is.
     // Nor does OpenCode's: its key's usage is on OpenCode's console. Grok Build shows its plan's only in its TUI, and
-    // the Devin CLI only in a session (`/usage`).
-    if (target.kind === "cursor" || target.kind === "opencode" || target.kind === "grok" || target.kind === "devin")
+    // the Devin CLI only in a session (`/usage`), the Kiro CLI in its own app.
+    if (
+      target.kind === "cursor" ||
+      target.kind === "opencode" ||
+      target.kind === "grok" ||
+      target.kind === "devin" ||
+      target.kind === "kiro"
+    )
       return null;
     // The Antigravity CLI answers `usage --json` (1.5.22+) or `-p /usage` in print mode: the plan's quotas and resets.
     // The computer's own Gemini sign-in too: without it, a reading of it at its limit stayed until a turn said more.

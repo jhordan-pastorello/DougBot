@@ -180,7 +180,7 @@ describe("brain settings", () => {
         brainOptions(m)
           .slice(3)
           // Devin's own protocol is held in brain-devin.test.ts.
-          .filter((o) => o.kind !== "devin")
+          .filter((o) => o.kind !== "devin" && o.kind !== "kiro")
           .map((o) => [o.kind, o.reason ?? null]),
       );
     // An older Windows runner refuses every OpenCode turn; Cursor and Grok Build don't run on Windows; the Antigravity
@@ -223,6 +223,7 @@ describe("brain settings", () => {
       ["grok", false, "no_computer"],
       ["antigravity", false, "no_computer"],
       ["devin", false, "no_computer"],
+      ["kiro", false, "no_computer"],
     ]);
     expect(reasons(mac())).toEqual([
       ["model", true, null],
@@ -238,6 +239,8 @@ describe("brain settings", () => {
       ["antigravity", false, "runner_old"],
       // The Devin CLI needs runner protocol 85 (`DEVIN_PROTOCOL`).
       ["devin", false, "runner_old"],
+      // The Kiro CLI needs runner protocol 87 (`KIRO_PROTOCOL`).
+      ["kiro", false, "runner_old"],
     ]);
     expect(reasons(mac({ execAllowed: false }))[1]).toEqual(["claude_code", false, "exec_off"]);
     expect(reasons(mac({ protocol: MISSION_PROTOCOL - 1 }))[1]).toEqual(["claude_code", false, "runner_old"]);
@@ -269,7 +272,7 @@ describe("brain settings", () => {
     const both = mac({ executors: { claude: { version: "2" }, codex: { version: "0.170.0" }, detectedAt: "x" } });
     expect(
       brainOptions(both).every(
-        (o) => o.available || ["cursor", "opencode", "grok", "antigravity", "devin"].includes(o.kind),
+        (o) => o.available || ["cursor", "opencode", "grok", "antigravity", "devin", "kiro"].includes(o.kind),
       ),
     ).toBe(true);
     // Installed but turned off in the app's Tools: says so (not "not installed"); turned on, available.

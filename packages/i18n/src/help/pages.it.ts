@@ -884,7 +884,7 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "Collegare un'IA",
         blocks: [
-          "Un agente pensa con un account di IA: un piano che paghi già, con l'accesso fatto una volta, o una chiave API. I piani sono Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code e MiniMax.",
+          "Un agente pensa con un account di IA: un piano che paghi già, con l'accesso fatto una volta, o una chiave API. I piani sono Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code e MiniMax.",
           "Premi **Collega un'IA** in **Impostazioni\u00a0›\u00a0IA e consumi**. Quella pagina elenca tutti gli account di IA dello spazio di lavoro, con quanto ha usato ciascuno.",
         ],
       },
@@ -897,9 +897,9 @@ export const helpIt: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin e OpenCode",
+        heading: "Cursor, Devin, Kiro e OpenCode",
         blocks: [
-          "Dove ogni agente lavora come utente a sé sul computer, come sul [computer dello spazio di lavoro](/help/workspace-computer), Cursor, Devin e OpenCode chiedono un accesso per agente. È lo stesso account e lo stesso piano, con l'accesso rifatto per ogni agente, e ne condividono i limiti. **Collega un'IA per il team** segna questi piani con **Un accesso per agente** e ti guida nell'accesso di ogni agente, uno dopo l'altro.",
+          "Dove ogni agente lavora come utente a sé sul computer, come sul [computer dello spazio di lavoro](/help/workspace-computer), Cursor, Devin, Kiro e OpenCode chiedono un accesso per agente. È lo stesso account e lo stesso piano, con l'accesso rifatto per ogni agente, e ne condividono i limiti. **Collega un'IA per il team** segna questi piani con **Un accesso per agente** e ti guida nell'accesso di ogni agente, uno dopo l'altro.",
           "Su un computer dove gli agenti lavorano come te, come l'app sul tuo computer, anche qui un solo accesso pensa per tutti.",
         ],
       },

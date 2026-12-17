@@ -762,7 +762,7 @@ export const Agent = z
     }),
     brain: z
       .object({
-        kind: z.enum(["model", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"]),
+        kind: z.enum(["model", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"]),
         model: z
           .string()
           .nullable()
@@ -1207,7 +1207,7 @@ export const Model = z
 
 /** ADR 0032: who thinks for an agent. */
 export const BrainKind = z
-  .enum(["model", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"])
+  .enum(["model", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"])
   .openapi("BrainKind");
 
 export const BrainUnavailable = z.enum([
@@ -1407,7 +1407,7 @@ export const BrainMachine = z
 export const AgentFallbackMode = z.enum(AGENT_FALLBACK_MODES).openapi("AgentFallbackMode");
 
 export const FallbackSlotKind = z
-  .enum(["api", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"])
+  .enum(["api", "claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"])
   .openapi("FallbackSlotKind");
 
 export const AgentFallbackSlot = z
@@ -1460,6 +1460,7 @@ export const AiComputer = z
       grok: z.boolean(),
       antigravity: z.boolean(),
       devin: z.boolean().optional(),
+      kiro: z.boolean().optional(),
       key: z.boolean(),
     }),
     off: z.record(z.string(), BrainUnavailable),
@@ -1471,6 +1472,7 @@ export const AiComputer = z
       grok: z.boolean(),
       antigravity: z.boolean(),
       devin: z.boolean().optional(),
+      kiro: z.boolean().optional(),
     }),
     own: z.object({
       claude_code: z

@@ -1506,6 +1506,7 @@
       "grok": "Grok",
       "antigravity": "Gemini",
       "devin": "Devin",
+      "kiro": "Kiro",
       "opencode": "OpenCode",
       "needs": {
         "keys": "Perbarui DougBot di komputer untuk memakai kunci paket"
@@ -3613,6 +3614,7 @@
       "antigravity": "Gemini belum masuk di komputer ini. Hubungkan akun Gemini di halaman {{name}}.",
       "antigravity_female": "Gemini belum masuk di komputer ini. Hubungkan akun Gemini di halaman {{name}}.",
       "devin": "Devin belum masuk di komputer ini. Hubungkan akun Devin di halaman {{name}}.",
+      "kiro": "Kiro belum masuk di komputer ini. Hubungkan akun Kiro di halaman {{name}}.",
       "opencode": "OpenCode tidak bisa berpikir di komputer ini. Hubungkan kunci OpenCode di halaman {{name}}.",
       "opencode_female": "OpenCode tidak bisa berpikir di komputer ini. Hubungkan kunci OpenCode di halaman {{name}}."
     },
@@ -8594,6 +8596,7 @@
       "grok": "Hubungkan paket Grok-mu",
       "gemini": "Hubungkan paket Gemini-mu",
       "devin": "Hubungkan paket Devin-mu",
+      "kiro": "Hubungkan paket Kiro-mu",
       "zen": "Hubungkan OpenCode",
       "api_key": "Tambahkan kunci API"
     },
@@ -8705,6 +8708,10 @@
         "title": "Paket Devin-mu",
         "tiers": "Paket Devin atau Windsurf apa pun"
       },
+      "kiro": {
+        "title": "Paket Kiro-mu",
+        "tiers": "Paket Kiro apa pun dengan AWS Builder ID"
+      },
       "gemini": {
         "title": "Paket Gemini-mu",
         "tiers": "Google AI Pro, Google AI Ultra, atau Gemini Enterprise",
@@ -8815,6 +8822,7 @@
       "grok": "Grok masuk sebagai {{email}}, bukan {{account}}. Keluar di halaman Grok lalu coba lagi.",
       "antigravity": "Gemini masuk sebagai {{email}}, bukan {{account}}. Keluar di halaman Google lalu coba lagi.",
       "devin": "Devin masuk sebagai {{email}}, bukan {{account}}. Keluar di halaman Devin lalu coba lagi.",
+      "kiro": "Kiro masuk sebagai {{email}}, bukan {{account}}. Keluar di halaman Kiro lalu coba lagi.",
       "opencode": "OpenCode masuk sebagai {{email}}, bukan {{account}}. Coba lagi dengan kunci yang benar."
     },
     "useAnyway": "Pakai {{email}}",
@@ -10891,6 +10899,7 @@
             "grok": "Tambah akun Grok",
             "antigravity": "Tambah akun Gemini",
             "devin": "Tambah akun Devin",
+            "kiro": "Tambah akun Kiro",
             "opencode": "Tambah kunci OpenCode"
           },
           "stepOne": {
@@ -10900,7 +10909,8 @@
             "grok": "Akun dengan paketmu",
             "antigravity": "Akun Google dengan paketmu",
             "antigravityEnterprise": "Akun Gemini Enterprise-mu",
-            "devin": "Akun Devin dengan paketmu"
+            "devin": "Akun Devin dengan paketmu",
+            "kiro": "Akun Kiro dengan paketmu"
           },
           "stepOneHint": "Akun yang salah? Keluar di sana lalu coba lagi. Akun hanya tersimpan di {{computer}}. Kamu mengetik kata sandi di halaman {{brand}}.",
           "open": {
@@ -10909,11 +10919,13 @@
             "cursor": "Masuk dengan Cursor",
             "grok": "Masuk dengan Grok",
             "antigravity": "Masuk dengan Google",
-            "devin": "Masuk dengan Devin"
+            "devin": "Masuk dengan Devin",
+            "kiro": "Masuk dengan Kiro"
           },
           "opencodeFree": "Model gratis OpenCode tidak perlu kunci. Kunci dari konsol OpenCode menambahkan model berbayarnya.",
           "cursorFinish": "Masuk di halaman Cursor, dan proses masuk selesai sendiri di {{computer}}.",
           "grokFinish": "Masuk di halaman Grok, dan proses masuk selesai sendiri di {{computer}}.",
+          "kiroFinish": "Masuk di halaman Kiro, dan proses masuk selesai sendiri di {{computer}}.",
           "devinStepTwo": "Tempel token yang ditampilkan halaman Devin",
           "devinTokenHint": "Token hanya dikirim ke komputermu, yang menyelesaikan proses masuk.",
           "devinToken": "Token dari Devin",
@@ -10935,6 +10947,7 @@
           "local": "Sedang di {{computer}} itu sendiri? Jika browsernya terbuka sendiri, cukup beri izin di sana.",
           "deviceCode": "Kode untuk ChatGPT",
           "grokCode": "Kode untuk Grok",
+          "kiroCode": "Kode untuk Kiro",
           "deviceCodeText": "Ketik kode ini di halaman yang terbuka.",
           "starting": "Menghubungi {{computer}}…",
           "waiting": "Menunggu",
@@ -10961,6 +10974,7 @@
             "grok": "Grok masuk sebagai {{account}}, akun yang sudah kamu hubungkan. Untuk memakai akun lain, keluar di halaman Grok lalu coba lagi.",
             "antigravity": "Gemini masuk sebagai {{account}}, akun yang sudah kamu hubungkan. Untuk memakai akun lain, keluar di halaman Google lalu coba lagi.",
             "devin": "Devin masuk sebagai {{account}}, akun yang sudah kamu hubungkan. Untuk memakai akun lain, keluar di halaman Devin lalu coba lagi.",
+            "kiro": "Kiro masuk sebagai {{account}}, akun yang sudah kamu hubungkan. Untuk memakai akun lain, keluar di halaman Kiro lalu coba lagi.",
             "opencode": "Kunci OpenCode itu sudah terhubung sebagai {{account}}."
           },
           "startFailed": "Tidak ada jawaban dari {{computer}}. Coba lagi sebentar lagi.",
@@ -15655,6 +15669,7 @@
       "grok": "{{model}} dengan paket Grok",
       "gemini": "{{model}} dengan paket Gemini",
       "devin": "{{model}} dengan paket Devin",
+      "kiro": "{{model}} dengan paket Kiro",
       "zen": "{{model}} lewat OpenCode",
       "coding": "{{model}} dengan {{plan}}",
       "claudeOf": "{{model}} dengan paket Claude milik {{owner}}",
@@ -15663,6 +15678,7 @@
       "grokOf": "{{model}} dengan paket Grok milik {{owner}}",
       "geminiOf": "{{model}} dengan paket Gemini milik {{owner}}",
       "devinOf": "{{model}} dengan paket Devin milik {{owner}}",
+      "kiroOf": "{{model}} dengan paket Kiro milik {{owner}}",
       "zenOf": "{{model}} lewat OpenCode milik {{owner}}",
       "codingOf": "{{model}} dengan {{plan}} milik {{owner}}",
       "claudeAuto": "Paket Claude",
@@ -15671,6 +15687,7 @@
       "grokAuto": "Paket Grok",
       "geminiAuto": "Paket Gemini",
       "devinAuto": "Paket Devin",
+      "kiroAuto": "Paket Kiro",
       "zenAuto": "OpenCode",
       "codingAuto": "{{plan}}",
       "claudeAutoOf": "Paket Claude milik {{owner}}",
@@ -15679,6 +15696,7 @@
       "grokAutoOf": "Paket Grok milik {{owner}}",
       "geminiAutoOf": "Paket Gemini milik {{owner}}",
       "devinAutoOf": "Paket Devin milik {{owner}}",
+      "kiroAutoOf": "Paket Kiro milik {{owner}}",
       "zenAutoOf": "OpenCode milik {{owner}}",
       "codingAutoOf": "{{plan}} milik {{owner}}",
       "on": "{{line}} di {{computer}}"
@@ -15693,7 +15711,8 @@
       "opencode": "OpenCode",
       "grok": "Grok Build",
       "antigravity": "Antigravity CLI",
-      "devin": "Devin CLI"
+      "devin": "Devin CLI",
+      "kiro": "Kiro CLI"
     },
     "foot": {
       "api": "Lewat API",
@@ -15707,6 +15726,7 @@
     "grokText": "Memakai paket Grok milik orang yang menghubungkan komputer.",
     "antigravityText": "Memakai paket Gemini milik orang yang menghubungkan komputer.",
     "devinText": "Memakai paket Devin milik orang yang menghubungkan komputer.",
+    "kiroText": "Memakai paket Kiro milik orang yang menghubungkan komputer.",
     "opencodeText": "Model gratis OpenCode, atau kunci OpenCode milik orang yang menghubungkan komputer.",
     "cursorModel": {
       "inPlan": "Termasuk dalam paket Cursor-mu",
@@ -15763,6 +15783,7 @@
       "grok": "Grok Build · {{model}}",
       "antigravity": "Antigravity CLI · {{model}}",
       "devin": "Devin CLI · {{model}}",
+      "kiro": "Kiro CLI · {{model}}",
       "opencode": "OpenCode · {{model}}"
     },
     "mission": {
@@ -19565,6 +19586,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "commands": "perintah",
         "browser": "browser",
         "desktop": "layar",
@@ -19723,6 +19745,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "opencode": "OpenCode",
         "commands": "Perintah",
         "browser": "Browser"
@@ -19734,6 +19757,7 @@
         "grok": "Seperti Claude Code, dengan akun Grok. Hanya di folder yang diizinkan.",
         "antigravity": "Seperti Claude Code, dengan akun Gemini. Hanya di folder yang diizinkan.",
         "devin": "Seperti Claude Code, dengan akun Devin. Hanya di folder yang diizinkan.",
+        "kiro": "Seperti Claude Code, dengan akun Kiro. Hanya di folder yang diizinkan.",
         "opencode": "Seperti Claude Code, dengan model gratis OpenCode atau kunci OpenCode. Hanya di folder yang diizinkan.",
         "commands": "Menjalankan perintah Terminal, seperti tes dan build."
       },

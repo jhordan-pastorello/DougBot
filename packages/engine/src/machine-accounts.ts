@@ -23,6 +23,7 @@ import {
   isBrainEffort,
   isClaudeLoginMethod,
   isLoginEmail,
+  KIRO_PROTOCOL,
   MAX_MACHINE_ACCOUNTS,
   type MachineReplies,
   OPENCODE_KEY_PROVIDER,
@@ -1187,7 +1188,7 @@ export async function refreshAiAccounts(deps: MachineAccountHubDeps, userId: str
   const fresh = new Map<string, string[]>();
   for (const a of mine) fresh.set(a.machineId, [...(fresh.get(a.machineId) ?? []), a.id]);
   // The CLIs that can read their plan's usage: Claude's, Codex's and Gemini's (`agy usage`). Cursor's, OpenCode's,
-  // Grok Build's and Devin's report none: only their turns say what they used.
+  // Grok Build's, Devin's and Kiro's report none: only their turns say what they used.
   const own = OWN_USAGE_KINDS.map((k) => OWN_USAGE_ID[k]);
   for (const m of paired) fresh.set(m.id, [...(fresh.get(m.id) ?? []), ...own]);
   await Promise.all(
@@ -1363,12 +1364,13 @@ const sharedSignInProtocol = (kind: string) =>
  */
 export function sharesSignIns(
   machine: Pick<MachineRow, "protocol" | "executors">,
-  which: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "key",
+  which: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro" | "key",
 ): boolean {
   if (machine.protocol < SHARED_ACCOUNTS_PROTOCOL) return false;
   if (machine.executors?.mode !== "system") return true;
-  // Devin (ADR doug-0170) has no root-kept sign-in to lend: one login per agent, like Cursor's and OpenCode's.
-  if (which === "cursor" || which === "opencode" || which === "devin") return false;
+  // Devin (ADR doug-0170) and Kiro (ADR doug-0174) have no root-kept sign-in to lend: one login per agent, like Cursor's
+  // and OpenCode's.
+  if (which === "cursor" || which === "opencode" || which === "devin" || which === "kiro") return false;
   return machine.protocol >= sharedSignInProtocol(which) && SHARED_SIGN_INS[which];
 }
 
@@ -1588,7 +1590,7 @@ export async function beginAccountLogin(
 ): Promise<AccountLoginView> {
   if (!isAccountKind(kind)) {
     throw new ValidationError(
-      "Choose claude_code, codex, cursor, opencode, grok, antigravity or devin",
+      "Choose claude_code, codex, cursor, opencode, grok, antigravity, devin or kiro",
       "account.invalid_kind",
     );
   }
@@ -1642,11 +1644,13 @@ export async function beginAccountLogin(
           ? GROK_PROTOCOL
           : kind === "devin"
             ? DEVIN_PROTOCOL
-            : kind === "opencode"
-              ? OPENCODE_PROTOCOL
-              : plan
-                ? PLAN_KEYS_PROTOCOL
-                : ACCOUNTS_PROTOCOL,
+            : kind === "kiro"
+              ? KIRO_PROTOCOL
+              : kind === "opencode"
+                ? OPENCODE_PROTOCOL
+                : plan
+                  ? PLAN_KEYS_PROTOCOL
+                  : ACCOUNTS_PROTOCOL,
   );
   // Starting a sign-in is refused on a paused computer (runner `handleAccount`): fail early with the computer's name.
   await assertNotPaused(deps.db, machine);

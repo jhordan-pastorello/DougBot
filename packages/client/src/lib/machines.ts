@@ -261,6 +261,7 @@ export const MACHINE_TOOLS: MachineToolName[] = [
   "grok",
   "antigravity",
   "devin",
+  "kiro",
   "commands",
 ];
 

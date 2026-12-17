@@ -541,7 +541,7 @@ export const REACH_TARGETS: readonly (readonly [host: string, port: number])[] =
 ];
 
 /** The coding CLIs the runner thinks with: each one the computer runs must run in the box too. */
-export const CLI_TOOLS = ["claude", "codex", "cursor-agent", "opencode", "grok", "agy", "devin"] as const;
+export const CLI_TOOLS = ["claude", "codex", "cursor-agent", "opencode", "grok", "agy", "devin", "kiro-cli"] as const;
 
 /** What the probe asks of the box. */
 export interface ProbePlan {

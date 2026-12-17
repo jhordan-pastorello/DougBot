@@ -697,6 +697,51 @@ export function parseDevinModels(output: string): CursorModelInfo[] {
   return out;
 }
 
+/** Amazon's Kiro CLI (docs/adr/doug-0174-kiro-brain.md). */
+export const KIRO_BIN = "kiro-cli";
+
+/** The Kiro CLI's version line: `kiro-cli 3.11.1`; a `kiro-cli` that says anything else is skipped. */
+const KIRO_VERSION = /^kiro-cli \d+\.\d+\.\d+\b/;
+
+/**
+ * `kiro-cli chat --list-models --format json` → the models an account offers: `{ "models": [{ "model_id", "model_name",
+ * … }], "default_model" }` (3.11.1). An array of the same, or of ids, is read too. Anything else is skipped.
+ */
+export function parseKiroModels(output: string): CursorModelInfo[] {
+  let data: unknown;
+  try {
+    data = JSON.parse(output);
+  } catch {
+    return [];
+  }
+  const rec = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+  const list = Array.isArray(data) ? data : rec(data) ? data.models : null;
+  if (!Array.isArray(list)) return [];
+  const text = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+  const out: CursorModelInfo[] = [];
+  for (const item of list) {
+    const id = rec(item)
+      ? text(item.model_id) || text(item.modelId) || text(item.id) || text(item.model_name)
+      : text(item);
+    if (!MODEL_ID.test(id) || out.some((m) => m.id === id)) continue;
+    const label = rec(item) ? text(item.model_name) || text(item.name) : "";
+    out.push({ id, ...(label && label !== id ? { label: label.slice(0, 80) } : {}) });
+    if (out.length >= 60) break;
+  }
+  return out;
+}
+
+/**
+ * Protocol 87: the Kiro CLI. Only its version: its models need a sign-in, and the computer's own isn't the one an
+ * agent thinks with (each account lists its own, `AccountManager.kiroModels`).
+ */
+async function detectKiro(run: Run): Promise<Probe> {
+  const r = await readVersion(run, KIRO_BIN);
+  if (r.error || r.status !== 0) return versionFailed(r);
+  const version = firstLine(r);
+  return KIRO_VERSION.test(version) ? { entry: { version } } : {};
+}
+
 /**
  * Protocol 85: the Devin CLI. Only its version: its models need a sign-in, and the computer's own isn't the one an
  * agent thinks with (each account lists its own, `AccountManager.devinModels`).
@@ -853,7 +898,7 @@ export async function detectExecutors(
   codexBins: () => string[] = run === defaultRun ? codexCandidates : () => [],
 ): Promise<{ found: Executors; unsure: boolean }> {
   const safe = (p: () => Promise<Probe>) => p().catch((): Probe => ({ unsure: true }));
-  const names = ["claude", "codex", "cursor", "opencode", "grok", "antigravity", "devin"] as const;
+  const names = ["claude", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"] as const;
   const probes = await Promise.all([
     safe(() => detectVersion(run, "claude")),
     safe(() => detectCodex(run, codexBins())),
@@ -862,6 +907,7 @@ export async function detectExecutors(
     safe(() => detectGrok(run)),
     safe(() => detectAntigravity(run)),
     safe(() => detectDevin(run)),
+    safe(() => detectKiro(run)),
   ]);
   const found: Executors = {};
   const broken: NonNullable<Executors["broken"]> = {};

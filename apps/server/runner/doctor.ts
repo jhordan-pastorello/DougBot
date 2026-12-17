@@ -137,7 +137,7 @@ function connectionChecks(s: DoctorSources): Check[] {
 /** `2.1.4 (Claude Code)` → `2.1.4`. */
 const versionOf = (line: string) => /\d+(?:\.\d+)+/.exec(line)?.[0] ?? line;
 
-const APPS = ["claude", "codex", "cursor", "opencode", "grok", "antigravity", "devin"] as const;
+const APPS = ["claude", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"] as const;
 
 function appChecks(found: Executors): Check[] {
   const checks = APPS.flatMap((name): Check[] => {

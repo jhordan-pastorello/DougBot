@@ -887,7 +887,7 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "Connecter une IA",
         blocks: [
-          "Un agent réfléchit avec un compte d’IA : un forfait que vous payez déjà, connecté une fois, ou une clé d’API. Les forfaits sont Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code et MiniMax.",
+          "Un agent réfléchit avec un compte d’IA : un forfait que vous payez déjà, connecté une fois, ou une clé d’API. Les forfaits sont Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code et MiniMax.",
           "Appuyez sur **Connecter une IA** dans **Paramètres\u00a0›\u00a0IA et utilisation**. Cette page liste tous les comptes d’IA de l’espace de travail, avec ce que chacun a consommé.",
         ],
       },
@@ -900,9 +900,9 @@ export const helpFr: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin et OpenCode",
+        heading: "Cursor, Devin, Kiro et OpenCode",
         blocks: [
-          "Là où chaque agent travaille comme un utilisateur à part sur l’ordinateur, comme sur l’[ordinateur de l’espace de travail](/help/workspace-computer), Cursor, Devin et OpenCode demandent une connexion par agent. C’est le même compte et le même forfait, reconnecté pour chaque agent, et ils en partagent les limites. **Connecter une IA pour l'équipe** signale ces forfaits par **Une connexion par agent** et vous guide dans la connexion de chaque agent, l’un après l’autre.",
+          "Là où chaque agent travaille comme un utilisateur à part sur l’ordinateur, comme sur l’[ordinateur de l’espace de travail](/help/workspace-computer), Cursor, Devin, Kiro et OpenCode demandent une connexion par agent. C’est le même compte et le même forfait, reconnecté pour chaque agent, et ils en partagent les limites. **Connecter une IA pour l'équipe** signale ces forfaits par **Une connexion par agent** et vous guide dans la connexion de chaque agent, l’un après l’autre.",
           "Sur un ordinateur où les agents travaillent sous votre utilisateur, comme l’app sur votre propre ordinateur, une seule connexion de ceux-ci réfléchit aussi pour tous.",
         ],
       },

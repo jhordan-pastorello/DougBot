@@ -1509,6 +1509,7 @@
       "grok": "Grok",
       "antigravity": "Gemini",
       "devin": "Devin",
+      "kiro": "Kiro",
       "opencode": "OpenCode",
       "needs": {
         "keys": "在电脑上更新 DougBot，即可使用套餐密钥"
@@ -3600,6 +3601,7 @@
       "grok": "这台电脑上的 Grok 未登录。请在 {{name}} 的页面上连接 Grok 账号。",
       "antigravity": "这台电脑上的 Gemini 未登录。请在 {{name}} 的页面上连接 Gemini 账号。",
       "devin": "这台电脑上的 Devin 未登录。请在 {{name}} 的页面上连接 Devin 账号。",
+      "kiro": "这台电脑上的 Kiro 未登录。请在 {{name}} 的页面上连接 Kiro 账号。",
       "opencode": "OpenCode 无法在这台电脑上思考。请在 {{name}} 的页面连接一个 OpenCode 密钥。"
     },
     "card": {
@@ -8573,6 +8575,7 @@
       "grok": "连接你的 Grok 套餐",
       "gemini": "连接你的 Gemini 套餐",
       "devin": "连接你的 Devin 套餐",
+      "kiro": "连接你的 Kiro 套餐",
       "zen": "连接 OpenCode",
       "api_key": "添加 API 密钥"
     },
@@ -8684,6 +8687,10 @@
         "title": "你的 Devin 套餐",
         "tiers": "任意 Devin 或 Windsurf 套餐"
       },
+      "kiro": {
+        "title": "你的 Kiro 套餐",
+        "tiers": "使用 AWS Builder ID 登录的任何 Kiro 套餐"
+      },
       "gemini": {
         "title": "你的 Gemini 套餐",
         "tiers": "Google AI Pro、Google AI Ultra 或 Gemini Enterprise",
@@ -8794,6 +8801,7 @@
       "grok": "Grok 登录的是 {{email}}，而不是 {{account}}。请在 Grok 页面退出登录后重试。",
       "antigravity": "Gemini 登录的是 {{email}}，而不是 {{account}}。请在 Google 页面退出登录后重试。",
       "devin": "Devin 登录的是 {{email}}，而不是 {{account}}。请在 Devin 页面退出登录后重试。",
+      "kiro": "Kiro 登录的是 {{email}}，而不是 {{account}}。请在 Kiro 页面退出登录后重试。",
       "opencode": "OpenCode 登录的是 {{email}}，不是 {{account}}。请用正确的密钥重试。"
     },
     "useAnyway": "使用 {{email}}",
@@ -10879,6 +10887,7 @@
             "grok": "添加 Grok 账号",
             "antigravity": "添加 Gemini 账号",
             "devin": "添加 Devin 账号",
+            "kiro": "添加 Kiro 账号",
             "opencode": "添加 OpenCode 密钥"
           },
           "stepOne": {
@@ -10888,7 +10897,8 @@
             "grok": "有你套餐的那个账号",
             "antigravity": "有你套餐的 Google 账号",
             "antigravityEnterprise": "你的 Gemini Enterprise 账号",
-            "devin": "有你套餐的 Devin 账号"
+            "devin": "有你套餐的 Devin 账号",
+            "kiro": "有你套餐的 Kiro 账号"
           },
           "stepOneHint": "账号不对？在那边退出登录后重试。账号只保存在 {{computer}} 上。密码是在 {{brand}} 的页面上输入的。",
           "open": {
@@ -10897,11 +10907,13 @@
             "cursor": "使用 Cursor 登录",
             "grok": "使用 Grok 登录",
             "antigravity": "使用 Google 登录",
-            "devin": "使用 Devin 登录"
+            "devin": "使用 Devin 登录",
+            "kiro": "使用 Kiro 登录"
           },
           "opencodeFree": "OpenCode 的免费模型无需密钥。用 OpenCode 控制台的密钥还能使用付费模型。",
           "cursorFinish": "在 Cursor 的页面上登录后，{{computer}} 上的登录会自动完成。",
           "grokFinish": "在 Grok 的页面上登录后，{{computer}} 上的登录会自动完成。",
+          "kiroFinish": "在 Kiro 的页面上登录后，{{computer}} 上的登录会自动完成。",
           "devinStepTwo": "粘贴 Devin 页面显示的令牌",
           "devinTokenHint": "它只会发送到你的电脑，由电脑完成登录。",
           "devinToken": "Devin 令牌",
@@ -10923,6 +10935,7 @@
           "local": "就在 {{computer}} 本机上？如果它的浏览器自动打开了，直接在那里授权即可。",
           "deviceCode": "ChatGPT 验证码",
           "grokCode": "Grok 验证码",
+          "kiroCode": "Kiro 验证码",
           "deviceCodeText": "在打开的页面中输入这个验证码。",
           "starting": "正在请求 {{computer}}…",
           "waiting": "等待中",
@@ -10949,6 +10962,7 @@
             "grok": "Grok 已登录为 {{account}}，这个账号你已经连接过了。要使用其他账号，请在 Grok 的页面上退出登录后重试。",
             "antigravity": "Gemini 已登录为 {{account}}，这个账号你已经连接过了。要使用其他账号，请在 Google 的页面上退出登录后重试。",
             "devin": "Devin 已登录为 {{account}}，这个账号你已经连接过了。要使用其他账号，请在 Devin 的页面上退出登录后重试。",
+            "kiro": "Kiro 已登录为 {{account}}，这个账号你已经连接过了。要使用其他账号，请在 Kiro 的页面上退出登录后重试。",
             "opencode": "这个 OpenCode 密钥已作为 {{account}} 连接。"
           },
           "startFailed": "{{computer}} 没有响应，请稍后重试。",
@@ -15651,6 +15665,7 @@
       "grok": "Grok 套餐上的 {{model}}",
       "gemini": "Gemini 套餐上的 {{model}}",
       "devin": "Devin 套餐上的 {{model}}",
+      "kiro": "Kiro 套餐上的 {{model}}",
       "zen": "通过 OpenCode 使用 {{model}}",
       "coding": "{{plan}} 上的 {{model}}",
       "claudeOf": "{{owner}} 的 Claude 套餐上的 {{model}}",
@@ -15659,6 +15674,7 @@
       "grokOf": "{{owner}} 的 Grok 套餐上的 {{model}}",
       "geminiOf": "{{owner}} 的 Gemini 套餐上的 {{model}}",
       "devinOf": "{{owner}} 的 Devin 套餐上的 {{model}}",
+      "kiroOf": "{{owner}} 的 Kiro 套餐上的 {{model}}",
       "zenOf": "通过 {{owner}} 的 OpenCode 使用 {{model}}",
       "codingOf": "{{owner}} 的 {{plan}} 上的 {{model}}",
       "claudeAuto": "Claude 套餐",
@@ -15667,6 +15683,7 @@
       "grokAuto": "Grok 套餐",
       "geminiAuto": "Gemini 套餐",
       "devinAuto": "Devin 套餐",
+      "kiroAuto": "Kiro 套餐",
       "zenAuto": "OpenCode",
       "codingAuto": "{{plan}}",
       "claudeAutoOf": "{{owner}} 的 Claude 套餐",
@@ -15675,6 +15692,7 @@
       "grokAutoOf": "{{owner}} 的 Grok 套餐",
       "geminiAutoOf": "{{owner}} 的 Gemini 套餐",
       "devinAutoOf": "{{owner}} 的 Devin 套餐",
+      "kiroAutoOf": "{{owner}} 的 Kiro 套餐",
       "zenAutoOf": "{{owner}} 的 OpenCode",
       "codingAutoOf": "{{owner}} 的 {{plan}}",
       "on": "{{computer}} 上的{{line}}"
@@ -15690,7 +15708,8 @@
       "opencode": "OpenCode",
       "grok": "Grok Build",
       "antigravity": "Antigravity CLI",
-      "devin": "Devin CLI"
+      "devin": "Devin CLI",
+      "kiro": "Kiro CLI"
     },
     "foot": {
       "api": "通过 API",
@@ -15704,6 +15723,7 @@
     "grokText": "使用连接这台电脑的人的 Grok 套餐。",
     "antigravityText": "使用连接这台电脑的人的 Gemini 套餐。",
     "devinText": "使用连接这台电脑的人的 Devin 套餐。",
+    "kiroText": "使用连接这台电脑的人的 Kiro 套餐。",
     "opencodeText": "使用 OpenCode 的免费模型，或连接这台电脑的人的 OpenCode 密钥。",
     "cursorModel": {
       "inPlan": "包含在你的 Cursor 套餐中",
@@ -15760,6 +15780,7 @@
       "grok": "Grok Build · {{model}}",
       "antigravity": "Antigravity CLI · {{model}}",
       "devin": "Devin CLI · {{model}}",
+      "kiro": "Kiro CLI · {{model}}",
       "opencode": "OpenCode · {{model}}"
     },
     "mission": {
@@ -19558,6 +19579,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "commands": "命令",
         "browser": "浏览器",
         "desktop": "屏幕",
@@ -19716,6 +19738,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "opencode": "OpenCode",
         "commands": "命令",
         "browser": "浏览器"
@@ -19727,6 +19750,7 @@
         "grok": "类似 Claude Code，使用 Grok 账号。仅限允许的文件夹。",
         "antigravity": "类似 Claude Code，使用 Gemini 账号。仅限允许的文件夹。",
         "devin": "类似 Claude Code，使用 Devin 账号。仅限允许的文件夹。",
+        "kiro": "类似 Claude Code，使用 Kiro 账号。仅限允许的文件夹。",
         "opencode": "类似 Claude Code，使用 OpenCode 的免费模型或 OpenCode 密钥。仅限允许的文件夹。",
         "commands": "运行终端命令，比如测试和构建。"
       },

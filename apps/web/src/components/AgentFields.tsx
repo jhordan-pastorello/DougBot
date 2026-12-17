@@ -690,7 +690,7 @@ export function KeySelect({
 
 /** A plan brain (Claude Code, Codex, Cursor, OpenCode, Grok Build, the Antigravity CLI) on a computer, chosen while creating an agent. */
 export interface PlanChoice {
-  kind: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+  kind: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
   machineId: string;
   /** One account there (an agent's proposal suggests a free one, ADR 0081); none: the computer's own sign-in. */
   accountId?: string;

@@ -606,6 +606,25 @@ function AddAccountFlow({
         ) : null}
       </>
     );
+  } else if (kind === "kiro") {
+    steps = (
+      <>
+        <Step
+          n={1}
+          state={login ? "done" : "now"}
+          title={t("agentPage.work.brain.add.stepOne.kiro")}
+          hint={signInHint}
+          side={login ? openAgain(login.url) : startButton(t("agentPage.work.brain.add.open.kiro"), !ready)}
+        >
+          {starting ? <StepText>{t("agentPage.work.brain.add.starting", { computer })}</StepText> : null}
+        </Step>
+        {login?.userCode ? (
+          deviceCode(2, t("agentPage.work.brain.add.kiroCode"), login.userCode)
+        ) : login && opened ? (
+          <Step n={2} divider title={t("agentPage.work.brain.add.kiroFinish", { computer })} side={waiting} />
+        ) : null}
+      </>
+    );
   } else if (kind === "codex") {
     steps = (
       <>

@@ -1560,6 +1560,7 @@
       "grok": "Grok",
       "antigravity": "Gemini",
       "devin": "Devin",
+      "kiro": "Kiro",
       "opencode": "OpenCode",
       "needs": {
         "keys": "Plan anahtarı kullanmak için bilgisayardaki DougBot uygulamasını güncelleyin"
@@ -3773,6 +3774,7 @@
       "grok": "Grok bu bilgisayarda giriş yapmamış. {{name}} sayfasından bir Grok hesabı bağlayın.",
       "antigravity": "Gemini bu bilgisayarda giriş yapmamış. {{name}} sayfasından bir Gemini hesabı bağlayın.",
       "devin": "Devin bu bilgisayarda giriş yapmamış. {{name}} sayfasından bir Devin hesabı bağlayın.",
+      "kiro": "Kiro bu bilgisayarda giriş yapmamış. {{name}} sayfasından bir Kiro hesabı bağlayın.",
       "opencode": "OpenCode bu bilgisayarda düşünemiyor. {{name}} sayfasından bir OpenCode anahtarı bağlayın."
     },
     "card": {
@@ -8876,6 +8878,7 @@
       "grok": "Grok planınızı bağlayın",
       "gemini": "Gemini planınızı bağlayın",
       "devin": "Devin planınızı bağlayın",
+      "kiro": "Kiro planınızı bağlayın",
       "zen": "OpenCode'u bağlayın",
       "api_key": "API anahtarı ekleyin"
     },
@@ -8988,6 +8991,10 @@
         "title": "Devin planınız",
         "tiers": "Herhangi bir Devin veya Windsurf planı"
       },
+      "kiro": {
+        "title": "Kiro planınız",
+        "tiers": "AWS Builder ID ile herhangi bir Kiro planı"
+      },
       "gemini": {
         "title": "Gemini planınız",
         "tiers": "Google AI Pro, Google AI Ultra veya Gemini Enterprise",
@@ -9096,6 +9103,7 @@
       "grok": "Grok'ta {{account}} değil, {{email}} ile giriş yapılmış. Grok sayfasında çıkış yapıp tekrar deneyin.",
       "antigravity": "Gemini'de {{account}} değil, {{email}} ile giriş yapılmış. Google sayfasında çıkış yapıp tekrar deneyin.",
       "devin": "Devin'ta {{account}} değil, {{email}} ile giriş yapılmış. Devin sayfasında çıkış yapıp tekrar deneyin.",
+      "kiro": "Kiro'ta {{account}} değil, {{email}} ile giriş yapılmış. Kiro sayfasında çıkış yapıp tekrar deneyin.",
       "opencode": "OpenCode {{account}} değil, {{email}} olarak oturum açtı. Doğru anahtarla tekrar deneyin."
     },
     "useAnyway": "{{email}} kullan",
@@ -11219,6 +11227,7 @@
             "grok": "Grok hesabı ekle",
             "antigravity": "Gemini hesabı ekle",
             "devin": "Devin hesabı ekle",
+            "kiro": "Kiro hesabı ekle",
             "opencode": "OpenCode anahtarı ekleyin"
           },
           "stepOne": {
@@ -11228,7 +11237,8 @@
             "grok": "Planınızın olduğu hesap",
             "antigravity": "Planınızın olduğu Google hesabı",
             "antigravityEnterprise": "Gemini Enterprise hesabınız",
-            "devin": "Planınızın olduğu Devin hesabı"
+            "devin": "Planınızın olduğu Devin hesabı",
+            "kiro": "Planınızın olduğu Kiro hesabı"
           },
           "stepOneHint": "Yanlış hesap mı? Oradan çıkış yapıp tekrar deneyin. Hesap yalnızca {{computer}} üzerinde kalır. Şifrenizi {{brand}} sayfasında yazarsınız.",
           "open": {
@@ -11237,11 +11247,13 @@
             "cursor": "Cursor ile giriş yap",
             "grok": "Grok ile giriş yap",
             "antigravity": "Google ile giriş yap",
-            "devin": "Devin ile giriş yap"
+            "devin": "Devin ile giriş yap",
+            "kiro": "Kiro ile giriş yap"
           },
           "opencodeFree": "OpenCode'un ücretsiz modelleri anahtar istemez. OpenCode konsolundan bir anahtar ücretli modelleri de ekler.",
           "cursorFinish": "Cursor sayfasında giriş yapın, giriş {{computer}} üzerinde kendiliğinden tamamlanır.",
           "grokFinish": "Grok sayfasında giriş yapın, giriş {{computer}} üzerinde kendiliğinden tamamlanır.",
+          "kiroFinish": "Kiro sayfasında giriş yapın, giriş {{computer}} üzerinde kendiliğinden tamamlanır.",
           "devinStepTwo": "Devin sayfasının gösterdiği belirteci yapıştırın",
           "devinTokenHint": "Yalnızca girişi tamamlayan bilgisayarınıza gider.",
           "devinToken": "Devin belirteci",
@@ -11263,6 +11275,7 @@
           "local": "{{computer}} bilgisayarının başında mısınız? Tarayıcısı kendiliğinden açıldıysa orada yetki vermeniz yeterli.",
           "deviceCode": "ChatGPT kodu",
           "grokCode": "Grok kodu",
+          "kiroCode": "Kiro kodu",
           "deviceCodeText": "Bu kodu açılan sayfaya yazın.",
           "starting": "{{computer}} bilgisayarına soruluyor…",
           "waiting": "Bekleniyor",
@@ -11289,6 +11302,7 @@
             "grok": "Grok, zaten bağladığınız {{account}} hesabıyla giriş yaptı. Başka bir hesap kullanmak için Grok sayfasında çıkış yapıp tekrar deneyin.",
             "antigravity": "Gemini, zaten bağladığınız {{account}} hesabıyla giriş yaptı. Başka bir hesap kullanmak için Google sayfasında çıkış yapıp tekrar deneyin.",
             "devin": "Devin, zaten bağladığınız {{account}} hesabıyla giriş yaptı. Başka bir hesap kullanmak için Devin sayfasında çıkış yapıp tekrar deneyin.",
+            "kiro": "Kiro, zaten bağladığınız {{account}} hesabıyla giriş yaptı. Başka bir hesap kullanmak için Kiro sayfasında çıkış yapıp tekrar deneyin.",
             "opencode": "Bu OpenCode anahtarı zaten {{account}} olarak bağlı."
           },
           "startFailed": "{{computer}} yanıt vermedi. Birazdan tekrar deneyin.",
@@ -16071,6 +16085,7 @@
       "grok": "Grok planında {{model}}",
       "gemini": "Gemini planında {{model}}",
       "devin": "Devin planında {{model}}",
+      "kiro": "Kiro planında {{model}}",
       "zen": "OpenCode ile {{model}}",
       "coding": "{{plan}} üzerinde {{model}}",
       "claudeOf": "{{owner}} kişisinin Claude planında {{model}}",
@@ -16079,6 +16094,7 @@
       "grokOf": "{{owner}} kişisinin Grok planında {{model}}",
       "geminiOf": "{{owner}} kişisinin Gemini planında {{model}}",
       "devinOf": "{{owner}} kişisinin Devin planında {{model}}",
+      "kiroOf": "{{owner}} kişisinin Kiro planında {{model}}",
       "zenOf": "{{owner}} adlı kişinin OpenCode'u ile {{model}}",
       "codingOf": "{{owner}} kişisinin {{plan}} planında {{model}}",
       "claudeAuto": "Claude planı",
@@ -16087,6 +16103,7 @@
       "grokAuto": "Grok planı",
       "geminiAuto": "Gemini planı",
       "devinAuto": "Devin planı",
+      "kiroAuto": "Kiro planı",
       "zenAuto": "OpenCode",
       "codingAuto": "{{plan}}",
       "claudeAutoOf": "{{owner}} kişisinin Claude planı",
@@ -16095,6 +16112,7 @@
       "grokAutoOf": "{{owner}} kişisinin Grok planı",
       "geminiAutoOf": "{{owner}} kişisinin Gemini planı",
       "devinAutoOf": "{{owner}} kişisinin Devin planı",
+      "kiroAutoOf": "{{owner}} kişisinin Kiro planı",
       "zenAutoOf": "{{owner}} adlı kişinin OpenCode'u",
       "codingAutoOf": "{{owner}} kişisinin {{plan}} planı",
       "on": "{{computer}} üzerinde {{line}}"
@@ -16109,7 +16127,8 @@
       "opencode": "OpenCode",
       "grok": "Grok Build",
       "antigravity": "Antigravity CLI",
-      "devin": "Devin CLI"
+      "devin": "Devin CLI",
+      "kiro": "Kiro CLI"
     },
     "foot": {
       "api": "API üzerinden",
@@ -16123,6 +16142,7 @@
     "grokText": "Bilgisayarı bağlayan kişinin Grok planını kullanır.",
     "antigravityText": "Bilgisayarı bağlayan kişinin Gemini planını kullanır.",
     "devinText": "Bilgisayarı bağlayan kişinin Devin planını kullanır.",
+    "kiroText": "Bilgisayarı bağlayan kişinin Kiro planını kullanır.",
     "opencodeText": "OpenCode'un ücretsiz modelleri veya bilgisayarı bağlayan kişinin OpenCode anahtarı.",
     "cursorModel": {
       "inPlan": "Cursor planınıza dahil",
@@ -16179,6 +16199,7 @@
       "grok": "Grok Build · {{model}}",
       "antigravity": "Antigravity CLI · {{model}}",
       "devin": "Devin CLI · {{model}}",
+      "kiro": "Kiro CLI · {{model}}",
       "opencode": "OpenCode · {{model}}"
     },
     "mission": {
@@ -20044,6 +20065,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "commands": "komutları",
         "browser": "tarayıcıyı",
         "desktop": "ekranı",
@@ -20202,6 +20224,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "opencode": "OpenCode",
         "commands": "Komutlar",
         "browser": "Tarayıcı"
@@ -20213,6 +20236,7 @@
         "grok": "Claude Code gibi, bir Grok hesabıyla. Yalnızca izin verilen klasörlerde.",
         "antigravity": "Claude Code gibi, bir Gemini hesabıyla. Yalnızca izin verilen klasörlerde.",
         "devin": "Claude Code gibi, bir Devin hesabıyla. Yalnızca izin verilen klasörlerde.",
+        "kiro": "Claude Code gibi, bir Kiro hesabıyla. Yalnızca izin verilen klasörlerde.",
         "opencode": "Claude Code gibi, OpenCode'un ücretsiz modelleri veya bir OpenCode anahtarıyla. Yalnızca izin verilen klasörlerde.",
         "commands": "Test ve derleme gibi Terminal komutları çalıştırır."
       },

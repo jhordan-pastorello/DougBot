@@ -960,6 +960,20 @@ function AddAccountFlow({
           : login && opened && <Step side={waiting}>{t("agentPage.work.brain.add.grokFinish", { computer })}</Step>}
       </>
     );
+  } else if (kind === "kiro") {
+    // Kiro's device sign-in (`kiro-cli login --use-device-flow`, ADR doug-0174): AWS's page takes the code it shows.
+    steps = (
+      <>
+        {firstStep(
+          signInLabel ?? t("agentPage.work.brain.add.open.kiro"),
+          <StepTitle title={t("agentPage.work.brain.add.stepOne.kiro")} hint={signInHint} />,
+          1,
+        )}
+        {login?.userCode
+          ? deviceCode(after(2), t("agentPage.work.brain.add.kiroCode"), login.userCode)
+          : login && opened && <Step side={waiting}>{t("agentPage.work.brain.add.kiroFinish", { computer })}</Step>}
+      </>
+    );
   } else if (kind === "codex") {
     steps = (
       <>

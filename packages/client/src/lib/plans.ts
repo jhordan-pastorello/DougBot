@@ -145,7 +145,7 @@ export function planTerms(
     plan,
     coding,
   }: {
-    brain: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+    brain: "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
     /** The account's plan as the CLI says it (`max`, `team`…): a seat has its own words. */
     plan?: string | null;
     coding?: CodingPlan;

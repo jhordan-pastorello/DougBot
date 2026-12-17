@@ -37,6 +37,7 @@ import type { CodexAppServers } from "./brain-codex-app";
 import { type CursorBrainTurnRequest, handleCursorBrainTurn } from "./brain-cursor";
 import { type DevinBrainTurnRequest, handleDevinBrainTurn } from "./brain-devin";
 import { type GrokBrainTurnRequest, handleGrokBrainTurn } from "./brain-grok";
+import { handleKiroBrainTurn, type KiroBrainTurnRequest } from "./brain-kiro";
 import { handleOpencodeBrainTurn, type OpencodeBrainTurnRequest, steerOpencodeTurn } from "./brain-opencode";
 import { routeWithPlan } from "./brain-route";
 import { type BrowserManager, browserSetupText } from "./browser";
@@ -482,6 +483,7 @@ const TOOL_LABEL: Record<keyof RunnerTools, string> = {
   grok: "Grok Build",
   antigravity: "Antigravity CLI",
   devin: "Devin CLI",
+  kiro: "Kiro CLI",
   commands: "Commands",
   browser: "Browser",
   desktop: "The desktop",
@@ -1542,7 +1544,8 @@ async function doBrainTurn(
     req.kind === "opencode" ||
     req.kind === "grok" ||
     req.kind === "antigravity" ||
-    req.kind === "devin"
+    req.kind === "devin" ||
+    req.kind === "kiro"
       ? req.kind
       : null;
   requireTool(ctx, cli ?? "claude");
@@ -1586,10 +1589,10 @@ async function doHostedTurn(
 }
 
 /**
- * Cursor, Grok, Devin and the right hand's Antigravity turns in progress, by run: `brain.steer` answers `unsupported`
- * for them (`agent -p`, `grok -p` and `agy -p` take nothing mid-turn; Devin's turns are not steered, ADR doug-0170).
+ * Cursor, Grok, Devin, Kiro and the right hand's Antigravity turns in progress, by run: `brain.steer` answers `unsupported`
+ * for them (`agent -p`, `grok -p` and `agy -p` take nothing mid-turn; Devin's and Kiro's turns are not steered, ADR doug-0170, doug-0174).
  */
-const turnOnlyRuns = new Map<string, "Cursor" | "Grok Build" | "Antigravity CLI" | "Devin CLI">();
+const turnOnlyRuns = new Map<string, "Cursor" | "Grok Build" | "Antigravity CLI" | "Devin CLI" | "Kiro CLI">();
 
 /**
  * Antigravity turns in progress over ACP, by run (`steerAntigravityTurn`): `no_turn` until the session is open,
@@ -1672,7 +1675,8 @@ function signedOut(
     req.kind === "opencode" ||
     req.kind === "grok" ||
     req.kind === "antigravity" ||
-    req.kind === "devin"
+    req.kind === "devin" ||
+    req.kind === "kiro"
       ? req.kind
       : "claude_code";
   void (final.code === "not_logged_in" ? accounts.refused(kind, req.account) : Promise.resolve())
@@ -1704,6 +1708,7 @@ async function doCodexTurn(
   const grok = req.kind === "grok";
   const agy = req.kind === "antigravity";
   const devin = req.kind === "devin";
+  const kiro = req.kind === "kiro";
   const name = cursor
     ? "Cursor"
     : opencode
@@ -1714,11 +1719,13 @@ async function doCodexTurn(
           ? "Antigravity CLI"
           : devin
             ? "Devin CLI"
-            : "Codex";
+            : kiro
+              ? "Kiro CLI"
+              : "Codex";
   if (!codex) throw new RunnerError("bad_request", `This runner runs no ${name} brain turns`);
   let final: CodexBrainEvent = {
     type: "error",
-    code: `${cursor ? "cursor" : opencode ? "opencode" : grok ? "grok" : agy ? "antigravity" : devin ? "devin" : "codex"}_failed`,
+    code: `${cursor ? "cursor" : opencode ? "opencode" : grok ? "grok" : agy ? "antigravity" : devin ? "devin" : kiro ? "kiro" : "codex"}_failed`,
     message: `${name} ended without an answer.`,
   };
   let ended = false;
@@ -1746,8 +1753,11 @@ async function doCodexTurn(
   };
   if (opencode) opencodeRuns.add(runId);
   else if (agy && !chat) agyRuns.add(runId);
-  else if (cursor || grok || agy || devin)
-    turnOnlyRuns.set(runId, cursor ? "Cursor" : grok ? "Grok Build" : devin ? "Devin CLI" : "Antigravity CLI");
+  else if (cursor || grok || agy || devin || kiro)
+    turnOnlyRuns.set(
+      runId,
+      cursor ? "Cursor" : grok ? "Grok Build" : devin ? "Devin CLI" : kiro ? "Kiro CLI" : "Antigravity CLI",
+    );
   try {
     if (agy) {
       await handleAntigravityBrainTurn(
@@ -1781,6 +1791,22 @@ async function doCodexTurn(
           ...(ctx.grant ? { grant: ctx.grant } : {}),
         },
         req as unknown as DevinBrainTurnRequest,
+        { signal: scope.signal, emit },
+      );
+    } else if (kiro) {
+      await handleKiroBrainTurn(
+        {
+          folder,
+          exec: toolOn(ctx, "kiro"),
+          runnerHome: codex.runnerHome,
+          ...(ctx.secretsDir && !chat ? { secretsDir: ctx.secretsDir } : {}),
+          ...(codex.mcp ? { mcp: codex.mcp } : {}),
+          ...(ctx.grants && !chat ? { grants: ctx.grants } : {}),
+          ...(ctx.accounts || codex.accounts ? { accounts: ctx.accounts ?? codex.accounts } : {}),
+          ...(codex.spawn ? { spawn: codex.spawn } : {}),
+          ...(ctx.grant ? { grant: ctx.grant } : {}),
+        },
+        req as unknown as KiroBrainTurnRequest,
         { signal: scope.signal, emit },
       );
     } else if (grok) {

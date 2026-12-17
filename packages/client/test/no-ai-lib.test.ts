@@ -532,7 +532,7 @@ describe("the agent a plan starts on, and the order of the plans", () => {
     expect(firstAgent([], () => false)).toBeUndefined();
   });
 
-  test("Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, then the coding plans; ChatGPT signs in through Codex, the others through their own CLIs", () => {
+  test("Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, then the coding plans; ChatGPT signs in through Codex, the others through their own CLIs", () => {
     expect(PLAN_CHOICES).toEqual([
       "claude",
       "chatgpt",
@@ -540,6 +540,7 @@ describe("the agent a plan starts on, and the order of the plans", () => {
       "grok",
       "cursor",
       "devin",
+      "kiro",
       "zen",
       "zai",
       "kimi",
@@ -553,6 +554,7 @@ describe("the agent a plan starts on, and the order of the plans", () => {
       "grok",
       "cursor",
       "devin",
+      "kiro",
       "opencode",
       "claude_code",
       "claude_code",

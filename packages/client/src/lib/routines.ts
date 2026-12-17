@@ -396,6 +396,8 @@ function planChoiceOfKind(kind: BrainKind) {
       return "gemini" as const;
     case "devin":
       return "devin" as const;
+    case "kiro":
+      return "kiro" as const;
     default:
       return null;
   }

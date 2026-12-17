@@ -3956,6 +3956,9 @@
   "aiAccounts.connect.devin": {
     "value": "Devin"
   },
+  "aiAccounts.connect.kiro": {
+    "value": "Kiro"
+  },
   "aiAccounts.connect.opencode": {
     "value": "OpenCode"
   },
@@ -9601,6 +9604,9 @@
   },
   "noAi.notSignedIn.devin": {
     "value": "Devin isn't signed in on this computer. Connect a Devin account on {{name}}'s page."
+  },
+  "noAi.notSignedIn.kiro": {
+    "value": "Kiro isn't signed in on this computer. Connect a Kiro account on {{name}}'s page."
   },
   "noAi.notSignedIn.opencode": {
     "value": "OpenCode can't think on this computer. Connect an OpenCode key on {{name}}'s page."
@@ -21833,6 +21839,9 @@
   "connectAi.title.devin": {
     "value": "Connect your Devin plan"
   },
+  "connectAi.title.kiro": {
+    "value": "Connect your Kiro plan"
+  },
   "connectAi.title.zen": {
     "value": "Connect OpenCode"
   },
@@ -22088,8 +22097,14 @@
   "connectAi.plan.devin.title": {
     "value": "Your Devin plan"
   },
+  "connectAi.plan.kiro.title": {
+    "value": "Your Kiro plan"
+  },
   "connectAi.plan.devin.tiers": {
     "value": "Any Devin or Windsurf plan"
+  },
+  "connectAi.plan.kiro.tiers": {
+    "value": "Any Kiro plan, with an AWS Builder ID"
   },
   "connectAi.plan.gemini.title": {
     "value": "Your Gemini plan"
@@ -22324,6 +22339,9 @@
   },
   "connectAi.otherAccount.devin": {
     "value": "Devin signed in as {{email}}, not {{account}}. Sign out on Devin's page and try again."
+  },
+  "connectAi.otherAccount.kiro": {
+    "value": "Kiro signed in as {{email}}, not {{account}}. Sign out on Kiro's page and try again."
   },
   "connectAi.otherAccount.opencode": {
     "value": "OpenCode signed in as {{email}}, not {{account}}. Try again with the right key."
@@ -27538,6 +27556,9 @@
   "agentPage.work.brain.add.title.devin": {
     "value": "Add a Devin account"
   },
+  "agentPage.work.brain.add.title.kiro": {
+    "value": "Add a Kiro account"
+  },
   "agentPage.work.brain.add.title.opencode": {
     "value": "Add an OpenCode key"
   },
@@ -27562,6 +27583,9 @@
   "agentPage.work.brain.add.stepOne.devin": {
     "value": "The Devin account with your plan"
   },
+  "agentPage.work.brain.add.stepOne.kiro": {
+    "value": "The Kiro account with your plan"
+  },
   "agentPage.work.brain.add.stepOneHint": {
     "value": "Wrong account? Sign out there and try again. The account stays only on {{computer}}. You type your password on {{brand}}'s page."
   },
@@ -27583,6 +27607,9 @@
   "agentPage.work.brain.add.open.devin": {
     "value": "Sign in with Devin"
   },
+  "agentPage.work.brain.add.open.kiro": {
+    "value": "Sign in with Kiro"
+  },
   "agentPage.work.brain.add.opencodeFree": {
     "value": "No key needed for OpenCode's free models. A key from OpenCode's console adds its paid ones."
   },
@@ -27591,6 +27618,9 @@
   },
   "agentPage.work.brain.add.grokFinish": {
     "value": "Sign in on Grok's page, and the sign-in finishes on {{computer}} by itself."
+  },
+  "agentPage.work.brain.add.kiroFinish": {
+    "value": "Sign in on Kiro's page, and the sign-in finishes on {{computer}} by itself."
   },
   "agentPage.work.brain.add.devinStepTwo": {
     "value": "Paste the token Devin's page shows"
@@ -27654,6 +27684,9 @@
   },
   "agentPage.work.brain.add.grokCode": {
     "value": "Code for Grok"
+  },
+  "agentPage.work.brain.add.kiroCode": {
+    "value": "Code for Kiro"
   },
   "agentPage.work.brain.add.deviceCodeText": {
     "value": "Type this code on the page that opens."
@@ -27723,6 +27756,9 @@
   },
   "agentPage.work.brain.add.duplicate.devin": {
     "value": "Devin signed in as {{account}}, an account you already connected. To use another, sign out on Devin's page and try again."
+  },
+  "agentPage.work.brain.add.duplicate.kiro": {
+    "value": "Kiro signed in as {{account}}, an account you already connected. To use another, sign out on Kiro's page and try again."
   },
   "agentPage.work.brain.add.duplicate.opencode": {
     "value": "That OpenCode key is already connected as {{account}}."
@@ -38995,6 +39031,9 @@
   "brain.line.devin": {
     "value": "{{model}} on the Devin plan"
   },
+  "brain.line.kiro": {
+    "value": "{{model}} on the Kiro plan"
+  },
   "brain.line.zen": {
     "value": "{{model}} on OpenCode"
   },
@@ -39018,6 +39057,9 @@
   },
   "brain.line.devinOf": {
     "value": "{{model}} on {{owner}}'s Devin plan"
+  },
+  "brain.line.kiroOf": {
+    "value": "{{model}} on {{owner}}'s Kiro plan"
   },
   "brain.line.zenOf": {
     "value": "{{model}} on {{owner}}'s OpenCode"
@@ -39043,6 +39085,9 @@
   "brain.line.devinAuto": {
     "value": "Devin plan"
   },
+  "brain.line.kiroAuto": {
+    "value": "Kiro plan"
+  },
   "brain.line.zenAuto": {
     "value": "OpenCode"
   },
@@ -39066,6 +39111,9 @@
   },
   "brain.line.devinAutoOf": {
     "value": "{{owner}}'s Devin plan"
+  },
+  "brain.line.kiroAutoOf": {
+    "value": "{{owner}}'s Kiro plan"
   },
   "brain.line.zenAutoOf": {
     "value": "{{owner}}'s OpenCode"
@@ -39106,6 +39154,9 @@
   "brain.card.devin": {
     "value": "Devin CLI"
   },
+  "brain.card.kiro": {
+    "value": "Kiro CLI"
+  },
   "brain.foot.api": {
     "value": "Through the API"
   },
@@ -39135,6 +39186,9 @@
   },
   "brain.devinText": {
     "value": "Uses the Devin plan of whoever connected the computer."
+  },
+  "brain.kiroText": {
+    "value": "Uses the Kiro plan of whoever connected the computer."
   },
   "brain.opencodeText": {
     "value": "OpenCode's free models, or the OpenCode key of whoever connected the computer."
@@ -39270,6 +39324,9 @@
   },
   "brain.summary.devin": {
     "value": "Devin CLI · {{model}}"
+  },
+  "brain.summary.kiro": {
+    "value": "Kiro CLI · {{model}}"
   },
   "brain.summary.opencode": {
     "value": "OpenCode · {{model}}"
@@ -48780,6 +48837,9 @@
   "machines.oneClick.tools.devin": {
     "value": "Devin CLI"
   },
+  "machines.oneClick.tools.kiro": {
+    "value": "Kiro CLI"
+  },
   "machines.oneClick.tools.commands": {
     "value": "commands"
   },
@@ -49190,6 +49250,9 @@
   "machines.access.tool.devin": {
     "value": "Devin CLI"
   },
+  "machines.access.tool.kiro": {
+    "value": "Kiro CLI"
+  },
   "machines.access.tool.opencode": {
     "value": "OpenCode"
   },
@@ -49216,6 +49279,9 @@
   },
   "machines.access.toolText.devin": {
     "value": "Like Claude Code, with a Devin account. Only in the allowed folders."
+  },
+  "machines.access.toolText.kiro": {
+    "value": "Like Claude Code, with a Kiro account. Only in the allowed folders."
   },
   "machines.access.toolText.opencode": {
     "value": "Like Claude Code, with OpenCode's free models or an OpenCode key. Only in the allowed folders."

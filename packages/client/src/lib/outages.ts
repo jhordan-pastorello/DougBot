@@ -21,7 +21,9 @@ export const brainName = (brain: string | null | undefined) =>
             ? "Antigravity CLI"
             : brain === "devin"
               ? "Devin CLI"
-              : "Claude Code";
+              : brain === "kiro"
+                ? "Kiro CLI"
+                : "Claude Code";
 
 /** `meta.brainUnavailable` of an agent's notice ("the computer brain can't answer; I'll answer when it's back"). */
 export interface BrainUnavailable {
@@ -56,7 +58,9 @@ export function brainUnavailableOf(meta: Record<string, unknown> | null | undefi
               ? "antigravity"
               : o.brain === "devin" || params.brain === "Devin CLI"
                 ? "devin"
-                : "claude_code";
+                : o.brain === "kiro" || params.brain === "Kiro CLI"
+                  ? "kiro"
+                  : "claude_code";
   return {
     brain,
     code: str(o.code),

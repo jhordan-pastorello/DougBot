@@ -78,6 +78,7 @@ test("config: new fields are read and checked; a home without a token isn't pair
     grok: false,
     antigravity: false,
     devin: false,
+    kiro: false,
     commands: false,
   });
 
@@ -102,6 +103,7 @@ test("a home paired before protocol 10 keeps its behaviour: every tool follows e
       grok: true,
       antigravity: true,
       devin: true,
+      kiro: true,
       commands: true,
     },
   });
@@ -113,6 +115,7 @@ test("a home paired before protocol 10 keeps its behaviour: every tool follows e
     grok: false,
     antigravity: false,
     devin: false,
+    kiro: false,
     commands: false,
   });
   expect(effectiveAccess(null).tools.commands).toBe(false);

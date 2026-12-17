@@ -14,6 +14,7 @@ import {
   GEMINI_ANY_OS_PROTOCOL,
   GROK_PROTOCOL,
   HANDOFF_PROTOCOL,
+  KIRO_PROTOCOL,
   LOCKED_BRAIN_PROTOCOL,
   OPENCODE_ACP_PROTOCOL,
   OPENCODE_KEY_PROVIDER,
@@ -95,6 +96,7 @@ export interface ComputerBrainLink {
       grok?: { version: string };
       antigravity?: { version: string };
       devin?: { version: string };
+      kiro?: { version: string };
       /** Every agent as its own user (`runnerUpdateWay`). */
       mode?: "system";
     };
@@ -115,6 +117,7 @@ export interface ComputerBrainLink {
         grok?: boolean;
         antigravity?: boolean;
         devin?: boolean;
+        kiro?: boolean;
         commands: boolean;
       };
     } | null;
@@ -188,7 +191,7 @@ function channel<T>() {
  * protocol 36, no version gate, no live steering). Everything else, from the request to the events, is shared.
  */
 interface CliBrainSpec {
-  kind: "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+  kind: "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
   name: string;
   /** The runner protocol it needs. */
   protocol: number;
@@ -204,6 +207,7 @@ interface CliBrainSpec {
     grok?: { version: string };
     antigravity?: { version: string };
     devin?: { version: string };
+    kiro?: { version: string };
   }): BrainEvent | null;
 }
 
@@ -302,6 +306,21 @@ const DEVIN_CLI: CliBrainSpec = {
         },
 };
 
+const KIRO_CLI: CliBrainSpec = {
+  kind: "kiro",
+  name: "Kiro CLI",
+  protocol: KIRO_PROTOCOL,
+  check: ({ kiro }) =>
+    kiro
+      ? null
+      : {
+          type: "error",
+          code: "kiro_missing",
+          message: "The Kiro CLI, Amazon's, is not installed on the computer.",
+          retryable: true,
+        },
+};
+
 /**
  * A ChatGPT sign-in offers Codex its own list of models, not the API's (catalog rows a plan may not have, or not yet),
  * and refuses any other: "The '<model>' model is not supported when using Codex with a ChatGPT account." It refuses
@@ -317,7 +336,7 @@ const REFUSED_MODEL_MS = 6 * 60 * 60_000;
 const refusedModels = new Map<string, number>();
 
 export class CodexBrain implements Brain {
-  readonly kind: "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+  readonly kind: "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
 
   constructor(
     private readonly deps: CodexBrainDeps,
@@ -635,6 +654,18 @@ export class AntigravityBrain extends CodexBrain {
 export class DevinBrain extends CodexBrain {
   constructor(deps: CodexBrainDeps) {
     super(deps, DEVIN_CLI);
+  }
+}
+
+/**
+ * The Kiro brain (docs/adr/doug-0174-kiro-brain.md): Amazon's Kiro CLI on the agent's computer with a person's Kiro
+ * plan, through the same `brain.turn` as Codex (`kind: "kiro"`, runner protocol 87, `brain-kiro.ts` there, over the
+ * CLI's ACP server). A person's messages wait for the turn's end: the runner answers `brain.steer` with
+ * `unsupported`.
+ */
+export class KiroBrain extends CodexBrain {
+  constructor(deps: CodexBrainDeps) {
+    super(deps, KIRO_CLI);
   }
 }
 

@@ -466,6 +466,7 @@ async function pair(p: Parsed): Promise<number> {
       grok: exec,
       antigravity: exec,
       devin: exec,
+      kiro: exec,
       commands: exec,
     },
     desktop: false,

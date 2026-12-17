@@ -30,6 +30,7 @@ const BRAIN_WORDS: Record<string, readonly string[]> = {
   cursor: ["cursor"],
   grok: ["grok", "grokbuild", "xai"],
   devin: ["devin"],
+  kiro: ["kiro", "amazon", "aws"],
   opencode: ["opencode"],
 };
 

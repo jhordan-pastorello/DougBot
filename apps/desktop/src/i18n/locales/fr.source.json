@@ -1574,8 +1574,14 @@
   "tools.devinName": {
     "value": "Devin CLI"
   },
+  "tools.kiroName": {
+    "value": "Kiro CLI"
+  },
   "tools.devinDesc": {
     "value": "Writes and changes code in the allowed folders, with your Devin account."
+  },
+  "tools.kiroDesc": {
+    "value": "Writes and changes code in the allowed folders, with your Kiro account."
   },
   "tools.antigravityName": {
     "value": "Antigravity CLI"

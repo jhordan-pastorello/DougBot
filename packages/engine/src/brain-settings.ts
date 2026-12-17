@@ -11,6 +11,7 @@ import {
   GROK_PROTOCOL,
   isBrainEffort,
   isBrainSpeed,
+  KIRO_PROTOCOL,
   OPENCODE_ACP_PROTOCOL,
   OPENCODE_PROTOCOL,
   type OwnPlanUsage,
@@ -51,6 +52,7 @@ import {
   DEVIN_CLI_MODELS,
   GROK_BUILD_MODELS,
   isPlanModelId,
+  KIRO_CLI_MODELS,
   OPENCODE_FREE_MODELS,
   planModel,
   planModelById,
@@ -239,6 +241,14 @@ export const devinModels = (listed: readonly { id: string; label?: string }[] = 
     ...(catalogModelOf(m.id) ? { modelId: m.id } : {}),
   }));
 
+/** The Kiro CLI's models (ADR doug-0174): what its accounts listed on the agent's computer, else `KIRO_CLI_MODELS`. */
+export const kiroModels = (listed: readonly { id: string; label?: string }[] = []): BrainModelOption[] =>
+  (listed.length ? listed : KIRO_CLI_MODELS).map((m) => ({
+    value: m.id,
+    label: m.label || m.id,
+    ...(catalogModelOf(m.id) ? { modelId: m.id } : {}),
+  }));
+
 /**
  * The Antigravity CLI's models (ADR 0143): what it listed on the agent's computer (`agy models`), else
  * `ANTIGRAVITY_MODELS`. A slug is a model at one thinking level (`gemini-4-argon-high`): its catalog model is the base.
@@ -290,10 +300,11 @@ function modelChoices(kind: BrainKind, machine?: { executors?: schema.MachineExe
   if (kind === "grok") return grokModels(machine?.executors?.grok?.models);
   if (kind === "antigravity") return antigravityModels(machine?.executors?.antigravity?.models);
   if (kind === "devin") return devinModels(machine?.executors?.devin?.models);
+  if (kind === "kiro") return kiroModels(machine?.executors?.kiro?.models);
   return [];
 }
 
-/** What a computer brain runs with when nobody chose a model (Cursor, OpenCode, Grok, Antigravity, Devin: its CLI's own default, null). */
+/** What a computer brain runs with when nobody chose a model (Cursor, OpenCode, Grok, Antigravity, Devin, Kiro: its CLI's own default, null). */
 export function defaultBrainModel(kind: BrainKind): string | null {
   if (
     kind === "model" ||
@@ -301,7 +312,8 @@ export function defaultBrainModel(kind: BrainKind): string | null {
     kind === "opencode" ||
     kind === "grok" ||
     kind === "antigravity" ||
-    kind === "devin"
+    kind === "devin" ||
+    kind === "kiro"
   )
     return null;
   const options = brainModelOptions(kind);
@@ -389,6 +401,7 @@ type MachineLike = Parameters<typeof machineExecutors>[0] & {
       grok?: boolean;
       antigravity?: boolean;
       devin?: boolean;
+      kiro?: boolean;
     };
   } | null;
 } & Parameters<typeof machineOnline>[0];
@@ -440,6 +453,7 @@ export function brainOptions(machine: MachineLike | null): BrainOption[] {
     cliOption(machine, "grok"),
     cliOption(machine, "antigravity"),
     cliOption(machine, "devin"),
+    cliOption(machine, "kiro"),
   ];
 }
 
@@ -449,7 +463,7 @@ export function brainOptions(machine: MachineLike | null): BrainOption[] {
  */
 function cliOption(
   machine: MachineLike | null,
-  kind: "cursor" | "opencode" | "grok" | "antigravity" | "devin",
+  kind: "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro",
 ): BrainOption {
   const tools = machine?.access?.tools;
   let reason: BrainUnavailable | undefined;
@@ -463,6 +477,7 @@ function cliOption(
       grok: GROK_PROTOCOL,
       antigravity: ANTIGRAVITY_PROTOCOL,
       devin: DEVIN_PROTOCOL,
+      kiro: KIRO_PROTOCOL,
     }[kind]
   )
     reason = "runner_old";
@@ -1176,7 +1191,7 @@ async function loadFallbackViews(db: Database, orgId: string, agentId: string): 
     } else if (sys) {
       ready = false;
       unavailableReason = "system_mode";
-    } else if (s.kind === "devin" && !s.machineAccountId) {
+    } else if ((s.kind === "devin" || s.kind === "kiro") && !s.machineAccountId) {
       ready = false;
       unavailableReason = "not_signed_in";
     } else if (s.machineAccountId && (!acc || acc.machineId !== s.machineId || acc.kind !== s.kind)) {
@@ -2990,6 +3005,7 @@ export interface AiComputer {
     grok: boolean;
     antigravity: boolean;
     devin: boolean;
+    kiro: boolean;
     key: boolean;
   };
   /** Why a CLI of `brains` can't think there, as `brainOptions` says it. */
@@ -3003,6 +3019,7 @@ export interface AiComputer {
     grok: boolean;
     antigravity: boolean;
     devin: boolean;
+    kiro: boolean;
   };
   /**
    * "Conta deste computador": each CLI's own sign-in there, on a computer the caller connected (it is theirs, and
@@ -3081,6 +3098,7 @@ export async function listAiAccounts(deps: BrainDeps, userId: string, orgId: str
           opencode: sharesSignIns(m, "opencode"),
           grok: sharesSignIns(m, "grok"),
           devin: sharesSignIns(m, "devin"),
+          kiro: sharesSignIns(m, "kiro"),
           antigravity: sharesSignIns(m, "antigravity"),
           key: sharesSignIns(m, "key"),
         },
@@ -3092,6 +3110,7 @@ export async function listAiAccounts(deps: BrainDeps, userId: string, orgId: str
           opencode: can("opencode"),
           grok: can("grok"),
           devin: can("devin"),
+          kiro: can("kiro"),
           antigravity: can("antigravity"),
         },
         own:
