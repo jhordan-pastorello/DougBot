@@ -184,6 +184,7 @@ import {
   isAgentesCloud,
   type JobDeps,
   type Judge,
+  KiroBrain,
   type LiveDeps,
   type LiveVoiceDeps,
   locksTurn,
@@ -1493,6 +1494,15 @@ export function buildEngine(o: EngineOptions) {
     // ADR doug-0170: Cognition's Devin CLI over ACP, one process per turn like OpenCode's.
     devin: (_agent, _run, setup) =>
       new DevinBrain({
+        link: brainLink,
+        mcp: async () => ({ token: setup.mcpToken() }),
+        agent: agentScope,
+        permissions: turnPermissions,
+        prepare: prepareCode,
+      }),
+    // ADR doug-0174: Amazon's Kiro CLI over ACP, one process per turn like Devin's.
+    kiro: (_agent, _run, setup) =>
+      new KiroBrain({
         link: brainLink,
         mcp: async () => ({ token: setup.mcpToken() }),
         agent: agentScope,

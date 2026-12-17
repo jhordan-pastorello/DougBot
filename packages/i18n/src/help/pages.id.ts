@@ -883,7 +883,7 @@ export const helpId: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "Menghubungkan AI",
         blocks: [
-          "Agen berpikir dengan akun AI: paket yang sudah kamu bayar, cukup masuk sekali, atau kunci API. Paketnya adalah Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code, dan MiniMax.",
+          "Agen berpikir dengan akun AI: paket yang sudah kamu bayar, cukup masuk sekali, atau kunci API. Paketnya adalah Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code, dan MiniMax.",
           "Tekan **Hubungkan AI** di **Pengaturan\u00a0›\u00a0AI dan pemakaian**. Halaman itu menampilkan semua akun AI di ruang kerja, beserta pemakaian masing-masing.",
         ],
       },
@@ -896,9 +896,9 @@ export const helpId: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin, dan OpenCode",
+        heading: "Cursor, Devin, Kiro, dan OpenCode",
         blocks: [
-          "Di tempat setiap agen bekerja sebagai pengguna tersendiri di komputer, seperti di [komputer ruang kerja](/help/workspace-computer), Cursor, Devin, dan OpenCode meminta satu proses masuk per agen. Akunnya sama dan paketnya sama, hanya masuk lagi untuk setiap agen, dan mereka berbagi batasnya. **Hubungkan AI untuk tim** menandai paket ini dengan **Satu proses masuk per agen** dan memandumu masuk untuk setiap agen secara bergiliran.",
+          "Di tempat setiap agen bekerja sebagai pengguna tersendiri di komputer, seperti di [komputer ruang kerja](/help/workspace-computer), Cursor, Devin, Kiro, dan OpenCode meminta satu proses masuk per agen. Akunnya sama dan paketnya sama, hanya masuk lagi untuk setiap agen, dan mereka berbagi batasnya. **Hubungkan AI untuk tim** menandai paket ini dengan **Satu proses masuk per agen** dan memandumu masuk untuk setiap agen secara bergiliran.",
           "Di komputer tempat agen bekerja sebagai penggunamu, seperti aplikasi di komputermu sendiri, satu kali masuk ke paket ini juga berpikir untuk semuanya.",
         ],
       },

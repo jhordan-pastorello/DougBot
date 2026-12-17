@@ -882,7 +882,7 @@ export const helpJa: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "AIを接続する",
         blocks: [
-          "エージェントはAIアカウントで考えます。すでに支払っているプランに1回ログインするか、APIキーを使います。プランはClaude、ChatGPT、Gemini、Grok、Cursor、Devin、OpenCode、GLM Coding、Kimi Code、MiniMaxです。",
+          "エージェントはAIアカウントで考えます。すでに支払っているプランに1回ログインするか、APIキーを使います。プランはClaude、ChatGPT、Gemini、Grok、Cursor、Devin、Kiro、OpenCode、GLM Coding、Kimi Code、MiniMaxです。",
           "**設定\u00a0›\u00a0AIと使用量** で **AIを接続** を押します。このページにはワークスペースのすべてのAIアカウントと、それぞれの使用量が並びます。",
         ],
       },
@@ -895,9 +895,9 @@ export const helpJa: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor、Devin、OpenCode",
+        heading: "Cursor、Devin、Kiro、OpenCode",
         blocks: [
-          "各エージェントがコンピューター上で別々のユーザーとして働く場所、たとえば[ワークスペースのコンピューター](/help/workspace-computer)では、Cursor、Devin、OpenCodeはエージェントごとにログインが必要です。同じアカウント、同じプランにエージェントごとにログインし直すだけで、上限は共有されます。**チームのAIを接続** はこれらのプランに **エージェントごとにログイン** と表示し、各エージェントのログインを順番に案内します。",
+          "各エージェントがコンピューター上で別々のユーザーとして働く場所、たとえば[ワークスペースのコンピューター](/help/workspace-computer)では、Cursor、Devin、Kiro、OpenCodeはエージェントごとにログインが必要です。同じアカウント、同じプランにエージェントごとにログインし直すだけで、上限は共有されます。**チームのAIを接続** はこれらのプランに **エージェントごとにログイン** と表示し、各エージェントのログインを順番に案内します。",
           "エージェントがあなたのユーザーで働くコンピューター、たとえば自分のコンピューターのアプリでは、これらも1回のログインで全員のために考えます。",
         ],
       },

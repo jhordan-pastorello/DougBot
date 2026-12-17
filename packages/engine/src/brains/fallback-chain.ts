@@ -496,7 +496,7 @@ export async function resolvePlanSlotTarget(
   if (rightHand && !deps.health.locksForRightHand(slot.machineId, slot.kind, now)) return null;
 
   let account: BrainAccount | undefined;
-  if (slot.kind === "devin" && !slot.machineAccountId) return null;
+  if ((slot.kind === "devin" || slot.kind === "kiro") && !slot.machineAccountId) return null;
   if (slot.machineAccountId) {
     const [acc] = await deps.db
       .select()

@@ -128,6 +128,7 @@ const COMPUTER_PROVIDERS: Record<string, string> = {
   cursor: "cursor",
   opencode: "opencode",
   devin: "cognition",
+  kiro: "amazon",
 };
 
 const DAY_MS = 24 * 3600_000;

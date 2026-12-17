@@ -747,6 +747,24 @@ export const DEVIN_CLI_MODELS: readonly { id: string; label: string }[] = [
 ];
 
 /**
+ * The Kiro CLI's models (ADR doug-0174) where the agent's computer listed none (`kiro-cli chat --list-models` needs a
+ * signed-in account). With none chosen the account's default (`auto`) runs.
+ * ponytail: hand-copied from `kiro-cli chat --list-models` (3.11.1, 2026-12-17); an account's own listing replaces it.
+ */
+export const KIRO_CLI_MODELS: readonly { id: string; label: string }[] = [
+  { id: "auto", label: "Auto" },
+  { id: "claude-opus-5.5", label: "Claude Opus 5.5" },
+  { id: "claude-sonnet-5.5", label: "Claude Sonnet 5.5" },
+  { id: "claude-haiku-5.5", label: "Claude Haiku 5.5" },
+  { id: "claude-sonnet-4.5", label: "Claude Sonnet 4.5" },
+  { id: "claude-haiku-4.5", label: "Claude Haiku 4.5" },
+  { id: "gpt-5.6-sol", label: "GPT 5.6 Sol" },
+  { id: "grok-4.7", label: "Grok 4.7" },
+  { id: "deepseek-3.2", label: "DeepSeek 3.2" },
+  { id: "glm-5", label: "GLM-5" },
+];
+
+/**
  * The Antigravity CLI's models (ADR 0143) where the agent's computer listed none (no Gemini account signed in there
  * yet, or an older runner: `agy models` asks Google, and only a signed-in account's lists any), each slug a model at
  * one thinking level, and the plans that include it (antigravity.google/docs/models, read 2026-11-14): Gemini 4

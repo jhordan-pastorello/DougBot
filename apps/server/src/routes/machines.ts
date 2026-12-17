@@ -112,6 +112,7 @@ const MachineTool = z.enum([
   "grok",
   "antigravity",
   "devin",
+  "kiro",
   "commands",
   "browser",
   "desktop",
@@ -149,6 +150,10 @@ export const MachineAccess = z
         .boolean()
         .optional()
         .openapi({ description: "Cognition's Devin CLI (protocol 85, ADR doug-0170); absent = follows `codex`." }),
+      kiro: z
+        .boolean()
+        .optional()
+        .openapi({ description: "Amazon's Kiro CLI (protocol 87, ADR doug-0174); absent = follows `codex`." }),
       commands: z.boolean(),
       browser: z
         .boolean()
@@ -400,7 +405,7 @@ const DeviceCode = z
 
 const AgentParams = OrgParams.extend({ agentId: z.uuid() });
 
-const ComputerBrain = z.enum(["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"]);
+const ComputerBrain = z.enum(["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"]);
 const Platform = z.string().openapi({
   description: "`mac`, `windows`, `linux`, `other` (the workspace's own computer), or the runner's `os` as reported.",
 });

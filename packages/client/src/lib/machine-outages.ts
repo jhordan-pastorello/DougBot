@@ -13,7 +13,7 @@ import { brainTool } from "./machines";
  */
 
 /** The brains a computer runs. */
-export type ComputerBrain = "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+export type ComputerBrain = "claude_code" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
 
 export interface OutageAgentLike {
   agentId: string;
@@ -240,7 +240,8 @@ export function brainUnavailableOf(meta: Record<string, unknown> | null | undefi
       x.brain === "opencode" ||
       x.brain === "grok" ||
       x.brain === "antigravity" ||
-      x.brain === "devin"
+      x.brain === "devin" ||
+      x.brain === "kiro"
         ? x.brain
         : "claude_code",
     code: str(x.code) ?? "",
@@ -271,6 +272,7 @@ const SWITCHES: readonly string[] = [
   "grok",
   "antigravity",
   "devin",
+  "kiro",
   "commands",
   "browser",
   "desktop",

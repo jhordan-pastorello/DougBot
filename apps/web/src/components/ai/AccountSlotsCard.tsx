@@ -20,6 +20,7 @@ import {
   ANTIGRAVITY_MODELS,
   DEVIN_CLI_MODELS,
   GROK_BUILD_MODELS,
+  KIRO_CLI_MODELS,
   planModelValue,
   planName,
   planOf,
@@ -68,6 +69,8 @@ function reserveModelOptions(
       list = GROK_BUILD_MODELS.map((m) => ({ value: m.id, label: m.label }));
     } else if (account.kind === "devin") {
       list = DEVIN_CLI_MODELS.map((m) => ({ value: m.id, label: m.label }));
+    } else if (account.kind === "kiro") {
+      list = KIRO_CLI_MODELS.map((m) => ({ value: m.id, label: m.label }));
     } else if (account.kind === "claude_code") {
       list = [
         { value: "opus", label: "Opus" },

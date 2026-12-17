@@ -90,7 +90,7 @@ export async function planSignInsOf(
   const found: (PlanSignIn & { usedAt: number })[] = [];
   for (const r of lent) {
     // One per account: one made for all agents thinks for several of them (protocol 29).
-    // Cursor's, OpenCode's, Grok's, Antigravity's and Devin's CLIs pick nobody (`brain.route` is Claude Code's and Codex's).
+    // Cursor's, OpenCode's, Grok's, Antigravity's, Devin's and Kiro's CLIs pick nobody (`brain.route` is Claude Code's and Codex's).
     if (
       !r.ownerId ||
       !isAccountKind(r.kind) ||
@@ -99,6 +99,7 @@ export async function planSignInsOf(
       r.kind === "grok" ||
       r.kind === "antigravity" ||
       r.kind === "devin" ||
+      r.kind === "kiro" ||
       found.some((s) => s.accountId === r.accountId)
     )
       continue;

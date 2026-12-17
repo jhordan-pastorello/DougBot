@@ -71,8 +71,12 @@ export interface MachineExecutors {
   antigravity?: { version: string; models?: { id: string; label?: string }[]; loggedIn?: boolean };
   /** Cognition's Devin CLI (protocol 85, docs/adr/doug-0170-devin-brain.md), and the models it lists. */
   devin?: { version: string; models?: { id: string; label?: string }[] };
+  /** The Kiro CLI (protocol 87, docs/adr/doug-0174-kiro-brain.md), and the models its accounts list. */
+  kiro?: { version: string; models?: { id: string; label?: string }[] };
   /** A CLI that is there and can't start (`--version` keeps failing), with its own error line; `git_missing`: see `CLI_GIT_MISSING`. */
-  broken?: Partial<Record<"claude" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin", string>>;
+  broken?: Partial<
+    Record<"claude" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro", string>
+  >;
   /** `hello.browser` (ADR 0040): whether the agent browser can run there; absent = not reported. */
   browser?: {
     available: boolean;
@@ -115,6 +119,7 @@ export interface MachineExecutors {
     grok?: MachinePlanUsage;
     antigravity?: MachinePlanUsage;
     devin?: MachinePlanUsage;
+    kiro?: MachinePlanUsage;
   };
   detectedAt?: string;
 }
@@ -168,6 +173,7 @@ export interface MachineAccess {
     grok?: boolean;
     antigravity?: boolean;
     devin?: boolean;
+    kiro?: boolean;
     commands: boolean;
     browser?: boolean;
     desktop?: boolean;

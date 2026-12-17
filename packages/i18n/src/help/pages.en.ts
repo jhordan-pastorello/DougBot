@@ -875,7 +875,7 @@ export const helpEn: Record<HelpSlug, HelpDocument> = {
         id: "connect",
         heading: "Connect an AI",
         blocks: [
-          "An agent thinks with an AI account: a plan you already pay for, signed in once, or an API key. The plans are Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code and MiniMax.",
+          "An agent thinks with an AI account: a plan you already pay for, signed in once, or an API key. The plans are Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code and MiniMax.",
           "Press **Connect an AI** in **Settings\u00a0›\u00a0AI and usage**. That page lists every AI account in the workspace, with what each one has used.",
         ],
       },
@@ -888,9 +888,9 @@ export const helpEn: Record<HelpSlug, HelpDocument> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin and OpenCode",
+        heading: "Cursor, Devin, Kiro and OpenCode",
         blocks: [
-          "Where each agent works as its own user on the computer, as on the [workspace computer](/help/workspace-computer), Cursor, Devin and OpenCode ask for one sign-in per agent. It's the same account and the same plan, signed in again for each agent, and they share its limits. **Connect an AI for the team** marks these plans with **One sign-in per agent** and walks you through each agent's sign-in in turn.",
+          "Where each agent works as its own user on the computer, as on the [workspace computer](/help/workspace-computer), Cursor, Devin, Kiro and OpenCode ask for one sign-in per agent. It's the same account and the same plan, signed in again for each agent, and they share its limits. **Connect an AI for the team** marks these plans with **One sign-in per agent** and walks you through each agent's sign-in in turn.",
           "On a computer where the agents work as you, such as the app on your own computer, one sign-in of these thinks for all of them too.",
         ],
       },

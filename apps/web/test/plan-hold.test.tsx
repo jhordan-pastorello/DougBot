@@ -34,17 +34,26 @@ const COMPUTER: AiComputer = {
   mine: true,
   canAdd: true,
   keys: true,
-  brains: { claude_code: true, codex: true, cursor: true, opencode: true, grok: true, antigravity: true, devin: true },
+  brains: {
+    claude_code: true,
+    codex: true,
+    cursor: true,
+    opencode: true,
+    grok: true,
+    antigravity: true,
+    devin: true,
+    kiro: true,
+  },
 };
 
-const EVERY_PROGRAM = (["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"] as const).map(
-  (kind) => ({
-    kind,
-    available: true,
-    models: [],
-    defaultModel: null,
-  }),
-);
+const EVERY_PROGRAM = (
+  ["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"] as const
+).map((kind) => ({
+  kind,
+  available: true,
+  models: [],
+  defaultModel: null,
+}));
 const NO_COMPUTER = { computer: null, machines: [] };
 
 const click = async (el: Element) => {
@@ -118,6 +127,7 @@ const CARD: Partial<Record<PlanChoice, string>> = {
   grok: "Grok",
   gemini: "Gemini",
   devin: "Devin",
+  kiro: "Kiro",
   zen: "Começar grátis",
 };
 

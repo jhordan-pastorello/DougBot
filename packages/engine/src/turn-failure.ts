@@ -89,6 +89,7 @@ const NON_FAILOVER_BRAIN_CODES = new Set([
   "grok_missing",
   "antigravity_missing",
   "devin_missing",
+  "kiro_missing",
   "account_missing",
   "windows_sandbox",
   "bad_request",

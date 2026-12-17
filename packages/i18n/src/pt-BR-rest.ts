@@ -347,7 +347,9 @@ export const ptBRRest = {
       antigravity_female:
         "O Gemini está sem login neste computador. Conecte uma conta do Gemini na página da\u00a0{{name}}.",
       devin: "O Devin está sem login neste computador. Conecte uma conta do Devin na página do\u00a0{{name}}.",
+      kiro: "O Kiro está sem login neste computador. Conecte uma conta do Kiro na página do\u00a0{{name}}.",
       devin_female: "O Devin está sem login neste computador. Conecte uma conta do Devin na página da\u00a0{{name}}.",
+      kiro_female: "O Kiro está sem login neste computador. Conecte uma conta do Kiro na página da\u00a0{{name}}.",
       opencode:
         "O OpenCode não consegue pensar neste computador. Conecte uma chave do OpenCode na página do\u00a0{{name}}.",
       opencode_female:
@@ -4638,6 +4640,7 @@ export const ptBRRest = {
       grok: "Conectar o seu plano do Grok",
       gemini: "Conectar o seu plano do Gemini",
       devin: "Conectar o seu plano do Devin",
+      kiro: "Conectar o seu plano do Kiro",
       zen: "Conectar o OpenCode",
       api_key: "Adicionar uma chave de API",
     },
@@ -4765,6 +4768,7 @@ export const ptBRRest = {
       cursor: { title: "Seu plano do Cursor", tiers: "Pro, Pro+, Ultra ou Teams, ou uma chave de API do Cursor" },
       grok: { title: "Seu plano do Grok", tiers: "SuperGrok, SuperGrok Heavy ou X Premium+" },
       devin: { title: "Seu plano do Devin", tiers: "Qualquer plano do Devin ou do Windsurf" },
+      kiro: { title: "Seu plano do Kiro", tiers: "Qualquer plano do Kiro, com um AWS Builder ID" },
       gemini: {
         title: "Seu plano do Gemini",
         tiers: "Google AI Pro, Google AI Ultra ou Gemini Enterprise",
@@ -4871,6 +4875,7 @@ export const ptBRRest = {
       grok: "O Grok entrou como {{email}}, não como {{account}}. Saia na página do Grok e tente de novo.",
       antigravity: "O Gemini entrou como {{email}}, não como {{account}}. Saia na página do Google e tente de novo.",
       devin: "O Devin entrou como {{email}}, não como {{account}}. Saia na página do Devin e tente de novo.",
+      kiro: "O Kiro entrou como {{email}}, não como {{account}}. Saia na página do Kiro e tente de novo.",
       opencode: "O OpenCode entrou como {{email}}, não como {{account}}. Tente de novo com a chave certa.",
     },
     useAnyway: "Usar {{email}}",
@@ -7419,6 +7424,7 @@ export const ptBRRest = {
             grok: "Adicionar conta do Grok",
             antigravity: "Adicionar conta do Gemini",
             devin: "Adicionar conta do Devin",
+            kiro: "Adicionar conta do Kiro",
             opencode: "Adicionar chave do OpenCode",
           },
           stepOne: {
@@ -7429,6 +7435,7 @@ export const ptBRRest = {
             antigravity: "A conta do Google com o seu plano",
             antigravityEnterprise: "A sua conta do Gemini Enterprise",
             devin: "A conta do Devin com o seu plano",
+            kiro: "A conta do Kiro com o seu plano",
           },
           /** The sign-in step's ⓘ, for Claude and ChatGPT, where the steps have a head of their own. */
           stepOneHint:
@@ -7440,12 +7447,14 @@ export const ptBRRest = {
             grok: "Entrar com Grok",
             antigravity: "Entrar com Google",
             devin: "Entrar com Devin",
+            kiro: "Entrar com Kiro",
           },
           opencodeFree:
             "Os modelos grátis do OpenCode não pedem chave. Uma chave do console do OpenCode libera os pagos.",
           /** Cursor's sign-in ends on the computer by itself once the person signs in on its page. */
           cursorFinish: "Entre na página do Cursor. O {{computer}} termina sozinho.",
           grokFinish: "Entre na página do Grok. O {{computer}} termina sozinho.",
+          kiroFinish: "Entre na página do Kiro. O {{computer}} termina sozinho.",
           devinStepTwo: "Cole o token que a página do Devin mostra",
           devinTokenHint: "Ele vai só para o seu computador, que termina o login.",
           devinToken: "Token do Devin",
@@ -7472,6 +7481,7 @@ export const ptBRRest = {
           local: "Está no próprio {{computer}}? Se o navegador dele abriu sozinho, é só autorizar lá.",
           deviceCode: "Código para o ChatGPT",
           grokCode: "Código para o Grok",
+          kiroCode: "Código para o Kiro",
           deviceCodeText: "Digite este código na página que abrir.",
           starting: "Pedindo ao {{computer}}…",
           waiting: "Esperando",
@@ -7511,6 +7521,7 @@ export const ptBRRest = {
               "O Gemini entrou como {{account}}, uma conta que você já conectou. Para usar outra, saia na página do Google e tente de novo.",
             devin:
               "O Devin entrou como {{account}}, uma conta que você já conectou. Para usar outra, saia na página do Devin e tente de novo.",
+            kiro: "O Kiro entrou como {{account}}, uma conta que você já conectou. Para usar outra, saia na página do Kiro e tente de novo.",
             opencode: "Essa chave do OpenCode já está conectada como {{account}}.",
           },
           startFailed: "O {{computer}} não respondeu. Tente de novo em instantes.",
@@ -12687,6 +12698,7 @@ export const ptBRRest = {
       grok: "Grok",
       antigravity: "Gemini",
       devin: "Devin",
+      kiro: "Kiro",
       opencode: "OpenCode",
       needs: {
         keys: "Atualize o DougBot no computador para usar a chave de um plano",
@@ -13901,6 +13913,7 @@ export const ptBRRest = {
       grok: "{{model}} pelo plano do Grok",
       gemini: "{{model}} pelo plano do Gemini",
       devin: "{{model}} pelo plano do Devin",
+      kiro: "{{model}} pelo plano do Kiro",
       zen: "{{model}} pelo OpenCode",
       coding: "{{model}} pelo {{plan}}",
       claudeOf: "{{model}} pelo plano do Claude de {{owner}}",
@@ -13909,6 +13922,7 @@ export const ptBRRest = {
       grokOf: "{{model}} pelo plano do Grok de {{owner}}",
       geminiOf: "{{model}} pelo plano do Gemini de {{owner}}",
       devinOf: "{{model}} pelo plano do Devin de {{owner}}",
+      kiroOf: "{{model}} pelo plano do Kiro de {{owner}}",
       zenOf: "{{model}} pelo OpenCode de {{owner}}",
       codingOf: "{{model}} pelo {{plan}} de {{owner}}",
       claudeAuto: "Plano do Claude",
@@ -13917,6 +13931,7 @@ export const ptBRRest = {
       grokAuto: "Plano do Grok",
       geminiAuto: "Plano do Gemini",
       devinAuto: "Plano do Devin",
+      kiroAuto: "Plano do Kiro",
       zenAuto: "OpenCode",
       codingAuto: "{{plan}}",
       claudeAutoOf: "Plano do Claude de {{owner}}",
@@ -13925,6 +13940,7 @@ export const ptBRRest = {
       grokAutoOf: "Plano do Grok de {{owner}}",
       geminiAutoOf: "Plano do Gemini de {{owner}}",
       devinAutoOf: "Plano do Devin de {{owner}}",
+      kiroAutoOf: "Plano do Kiro de {{owner}}",
       zenAutoOf: "OpenCode de {{owner}}",
       codingAutoOf: "{{plan}} de {{owner}}",
       on: "{{line}} no {{computer}}",
@@ -13941,6 +13957,7 @@ export const ptBRRest = {
       grok: "Grok Build",
       antigravity: "Antigravity CLI",
       devin: "Devin CLI",
+      kiro: "Kiro CLI",
     },
     foot: {
       api: "Pela API",
@@ -13954,6 +13971,7 @@ export const ptBRRest = {
     grokText: "Usa o plano do Grok de quem conectou o computador.",
     antigravityText: "Usa o plano do Gemini de quem conectou o computador.",
     devinText: "Usa o plano do Devin de quem conectou o computador.",
+    kiroText: "Usa o plano do Kiro de quem conectou o computador.",
     opencodeText: "Os modelos grátis do OpenCode, ou a chave do OpenCode de quem conectou o computador.",
     /** Cursor's models (ADR 0114), where its CLI said which the plan includes. */
     cursorModel: { inPlan: "No seu plano do Cursor", apiPrice: "O Cursor cobra pelo preço da API" },
@@ -14019,6 +14037,7 @@ export const ptBRRest = {
       grok: "Grok Build · {{model}}",
       antigravity: "Antigravity CLI · {{model}}",
       devin: "Devin CLI · {{model}}",
+      kiro: "Kiro CLI · {{model}}",
       opencode: "OpenCode · {{model}}",
     },
     mission: {
@@ -17802,6 +17821,7 @@ export const ptBRRest = {
         grok: "o Grok Build",
         antigravity: "o Antigravity CLI",
         devin: "o Devin CLI",
+        kiro: "o Kiro CLI",
         commands: "os comandos",
         browser: "o navegador",
         desktop: "a tela",
@@ -17954,6 +17974,7 @@ export const ptBRRest = {
         grok: "Grok Build",
         antigravity: "Antigravity CLI",
         devin: "Devin CLI",
+        kiro: "Kiro CLI",
         opencode: "OpenCode",
         commands: "Comandos",
         browser: "Navegador",
@@ -17966,6 +17987,7 @@ export const ptBRRest = {
         grok: "Como o Claude Code, com uma conta do Grok. Só nas pastas liberadas.",
         antigravity: "Como o Claude Code, com uma conta do Gemini. Só nas pastas liberadas.",
         devin: "Como o Claude Code, com uma conta do Devin. Só nas pastas liberadas.",
+        kiro: "Como o Claude Code, com uma conta do Kiro. Só nas pastas liberadas.",
         opencode: "Como o Claude Code, com os modelos grátis do OpenCode ou uma chave dele. Só nas pastas liberadas.",
         commands: "Roda comandos do Terminal, como testes e builds.",
       },

@@ -887,7 +887,7 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "Eine KI verbinden",
         blocks: [
-          "Ein Agent denkt mit einem KI-Konto: einem Tarif, den du schon bezahlst, einmal angemeldet, oder einem API-Schlüssel. Die Tarife sind Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code und MiniMax.",
+          "Ein Agent denkt mit einem KI-Konto: einem Tarif, den du schon bezahlst, einmal angemeldet, oder einem API-Schlüssel. Die Tarife sind Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code und MiniMax.",
           "Drück auf **KI verbinden** in **Einstellungen\u00a0›\u00a0KI und Verbrauch**. Diese Seite listet alle KI-Konten des Workspace mit dem Verbrauch jedes Kontos.",
         ],
       },
@@ -900,9 +900,9 @@ export const helpDe: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin und OpenCode",
+        heading: "Cursor, Devin, Kiro und OpenCode",
         blocks: [
-          "Wo jeder Agent als eigener Benutzer auf dem Computer arbeitet, wie auf dem [Computer des Workspace](/help/workspace-computer), verlangen Cursor, Devin und OpenCode eine Anmeldung pro Agent. Es ist dasselbe Konto und derselbe Tarif, für jeden Agenten neu angemeldet, und sie teilen sich seine Limits. **Eine KI für das Team verbinden** kennzeichnet diese Tarife mit **Eine Anmeldung pro Agent** und führt dich nacheinander durch die Anmeldung jedes Agenten.",
+          "Wo jeder Agent als eigener Benutzer auf dem Computer arbeitet, wie auf dem [Computer des Workspace](/help/workspace-computer), verlangen Cursor, Devin, Kiro und OpenCode eine Anmeldung pro Agent. Es ist dasselbe Konto und derselbe Tarif, für jeden Agenten neu angemeldet, und sie teilen sich seine Limits. **Eine KI für das Team verbinden** kennzeichnet diese Tarife mit **Eine Anmeldung pro Agent** und führt dich nacheinander durch die Anmeldung jedes Agenten.",
           "Auf einem Computer, auf dem die Agenten als du arbeiten, etwa in der App auf deinem eigenen Computer, denkt auch hier eine Anmeldung für alle.",
         ],
       },

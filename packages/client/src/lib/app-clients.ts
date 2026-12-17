@@ -113,6 +113,9 @@ export const geminiCliConfig = (url: string) => json({ mcpServers: { [MCP_SERVER
 
 export const devinConfig = (url: string) => json({ mcpServers: { [MCP_SERVER_NAME]: { url, transport: "http" } } });
 
+/** Kiro's `~/.kiro/settings/mcp.json`: a remote server by its address. */
+export const kiroConfig = (url: string) => json({ mcpServers: { [MCP_SERVER_NAME]: { url } } });
+
 export const jetbrainsConfig = (url: string) => json({ mcpServers: { [MCP_SERVER_NAME]: { url } } });
 
 /** Copilot in JetBrains, Xcode and Eclipse: GitHub documents only a header for a remote server, so a token. */
@@ -382,6 +385,17 @@ export const APP_CLIENTS: readonly AppClient[] = [
         step("file", { vars: { file: "~/.config/devin/mcp_config.json" }, code: devinConfig(url) }),
         SIGN_IN_FIRST,
       ],
+      notes: [],
+    }),
+  },
+  {
+    id: "kiro",
+    name: "Kiro",
+    mark: "kiro",
+    group: "code",
+    site: "Amazon",
+    guide: (url) => ({
+      steps: [step("file", { vars: { file: "~/.kiro/settings/mcp.json" }, code: kiroConfig(url) }), SIGN_IN_FIRST],
       notes: [],
     }),
   },

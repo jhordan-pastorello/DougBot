@@ -22,7 +22,7 @@ import { CardTitle, hintFor, PrefCard, PrefHead, PrefRow } from "../../ui/settin
 import { useToast } from "../../ui/Toast";
 import { ToolAccounts } from "./Accounts";
 
-type Cli = "claude" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin";
+type Cli = "claude" | "codex" | "cursor" | "opencode" | "grok" | "antigravity" | "devin" | "kiro";
 
 /** The coding programs agents think with, each with a switch of its own. */
 const CLIS: { tool: Cli; kind: string }[] = [
@@ -33,6 +33,7 @@ const CLIS: { tool: Cli; kind: string }[] = [
   { tool: "grok", kind: "grok" },
   { tool: "antigravity", kind: "antigravity" },
   { tool: "devin", kind: "devin" },
+  { tool: "kiro", kind: "kiro" },
 ];
 
 /** A program's switch; one a runner stored no switch for follows Codex's, as the runner and the server read it. */

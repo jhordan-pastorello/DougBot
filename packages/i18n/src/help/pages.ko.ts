@@ -878,7 +878,7 @@ export const helpKo: Partial<Record<HelpSlug, HelpDocument>> = {
         id: "connect",
         heading: "AI 연결하기",
         blocks: [
-          "에이전트는 AI 계정으로 생각합니다. 이미 결제하고 있는 요금제에 한 번 로그인하거나 API 키를 씁니다. 요금제는 Claude, ChatGPT, Gemini, Grok, Cursor, Devin, OpenCode, GLM Coding, Kimi Code, MiniMax입니다.",
+          "에이전트는 AI 계정으로 생각합니다. 이미 결제하고 있는 요금제에 한 번 로그인하거나 API 키를 씁니다. 요금제는 Claude, ChatGPT, Gemini, Grok, Cursor, Devin, Kiro, OpenCode, GLM Coding, Kimi Code, MiniMax입니다.",
           "**설정\u00a0›\u00a0AI와 사용량**에서 **AI 연결**을 누르세요. 이 페이지에는 워크스페이스의 모든 AI 계정과 각 계정의 사용량이 나옵니다.",
         ],
       },
@@ -891,9 +891,9 @@ export const helpKo: Partial<Record<HelpSlug, HelpDocument>> = {
       },
       {
         id: "per-agent",
-        heading: "Cursor, Devin, OpenCode",
+        heading: "Cursor, Devin, Kiro, OpenCode",
         blocks: [
-          "각 에이전트가 컴퓨터에서 별도의 사용자로 일하는 곳, 예를 들어 [워크스페이스 컴퓨터](/help/workspace-computer)에서는 Cursor, Devin, OpenCode가 에이전트마다 로그인을 요구합니다. 같은 계정, 같은 요금제에 에이전트마다 다시 로그인하는 것이고, 한도는 함께 씁니다. **팀을 위한 AI 연결**은 이런 요금제에 **에이전트마다 로그인** 표시를 하고 각 에이전트의 로그인을 차례로 안내합니다.",
+          "각 에이전트가 컴퓨터에서 별도의 사용자로 일하는 곳, 예를 들어 [워크스페이스 컴퓨터](/help/workspace-computer)에서는 Cursor, Devin, Kiro, OpenCode가 에이전트마다 로그인을 요구합니다. 같은 계정, 같은 요금제에 에이전트마다 다시 로그인하는 것이고, 한도는 함께 씁니다. **팀을 위한 AI 연결**은 이런 요금제에 **에이전트마다 로그인** 표시를 하고 각 에이전트의 로그인을 차례로 안내합니다.",
           "에이전트가 당신의 사용자로 일하는 컴퓨터, 예를 들어 내 컴퓨터의 앱에서는 이것들도 로그인 한 번으로 모두를 위해 생각합니다.",
         ],
       },

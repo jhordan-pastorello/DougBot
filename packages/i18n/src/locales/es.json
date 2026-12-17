@@ -1612,6 +1612,7 @@
       "grok": "Grok",
       "antigravity": "Gemini",
       "devin": "Devin",
+      "kiro": "Kiro",
       "opencode": "OpenCode",
       "needs": {
         "keys": "Actualiza DougBot en la computadora para usar la clave de un plan"
@@ -3925,6 +3926,7 @@
       "grok": "Grok no tiene la sesión iniciada en esta computadora. Conecta una cuenta de Grok en la página de {{name}}.",
       "antigravity": "Gemini no tiene la sesión iniciada en esta computadora. Conecta una cuenta de Gemini en la página de {{name}}.",
       "devin": "Devin no tiene la sesión iniciada en esta computadora. Conecta una cuenta de Devin en la página de {{name}}.",
+      "kiro": "Kiro no tiene la sesión iniciada en esta computadora. Conecta una cuenta de Kiro en la página de {{name}}.",
       "opencode": "OpenCode no puede pensar en esta computadora. Conecta una clave de OpenCode en la página de {{name}}."
     },
     "card": {
@@ -9254,6 +9256,7 @@
       "grok": "Conecta tu plan de Grok",
       "gemini": "Conecta tu plan de Gemini",
       "devin": "Conecta tu plan de Devin",
+      "kiro": "Conecta tu plan de Kiro",
       "zen": "Conectar OpenCode",
       "api_key": "Agrega una clave de API"
     },
@@ -9371,6 +9374,10 @@
         "title": "Tu plan de Devin",
         "tiers": "Cualquier plan de Devin o Windsurf"
       },
+      "kiro": {
+        "title": "Tu plan de Kiro",
+        "tiers": "Cualquier plan de Kiro con un AWS Builder ID"
+      },
       "gemini": {
         "title": "Tu plan de Gemini",
         "tiers": "Google AI Pro, Google AI Ultra o Gemini Enterprise",
@@ -9481,6 +9488,7 @@
       "grok": "Grok inició sesión como {{email}}, no como {{account}}. Cierra sesión en la página de Grok e intenta de nuevo.",
       "antigravity": "Gemini inició sesión como {{email}}, no como {{account}}. Cierra sesión en la página de Google e intenta de nuevo.",
       "devin": "Devin inició sesión como {{email}}, no como {{account}}. Cierra sesión en la página de Devin e intenta de nuevo.",
+      "kiro": "Kiro inició sesión como {{email}}, no como {{account}}. Cierra sesión en la página de Kiro e intenta de nuevo.",
       "opencode": "OpenCode inició sesión como {{email}}, no como {{account}}. Inténtalo de nuevo con la clave correcta."
     },
     "useAnyway": "Usar {{email}}",
@@ -11640,6 +11648,7 @@
             "grok": "Agregar una cuenta de Grok",
             "antigravity": "Agregar una cuenta de Gemini",
             "devin": "Agregar una cuenta de Devin",
+            "kiro": "Agregar una cuenta de Kiro",
             "opencode": "Agregar una clave de OpenCode"
           },
           "stepOne": {
@@ -11649,7 +11658,8 @@
             "grok": "La cuenta con tu plan",
             "antigravity": "La cuenta de Google con tu plan",
             "antigravityEnterprise": "Tu cuenta de Gemini Enterprise",
-            "devin": "La cuenta de Devin con tu plan"
+            "devin": "La cuenta de Devin con tu plan",
+            "kiro": "La cuenta de Kiro con tu plan"
           },
           "stepOneHint": "¿Cuenta equivocada? Cierra sesión allí e inténtalo de nuevo. La cuenta queda solo en {{computer}}. Escribes tu contraseña en la página de {{brand}}.",
           "open": {
@@ -11658,11 +11668,13 @@
             "cursor": "Iniciar sesión con Cursor",
             "grok": "Iniciar sesión con Grok",
             "antigravity": "Iniciar sesión con Google",
-            "devin": "Iniciar sesión con Devin"
+            "devin": "Iniciar sesión con Devin",
+            "kiro": "Iniciar sesión con Kiro"
           },
           "opencodeFree": "Los modelos gratis de OpenCode no necesitan clave. Una clave de la consola de OpenCode suma los de pago.",
           "cursorFinish": "Inicia sesión en la página de Cursor y el inicio de sesión termina solo en {{computer}}.",
           "grokFinish": "Inicia sesión en la página de Grok y el inicio de sesión termina solo en {{computer}}.",
+          "kiroFinish": "Inicia sesión en la página de Kiro y el inicio de sesión termina solo en {{computer}}.",
           "devinStepTwo": "Pega el token que muestra la página de Devin",
           "devinTokenHint": "Solo va a tu computadora, que termina el inicio de sesión.",
           "devinToken": "Token de Devin",
@@ -11684,6 +11696,7 @@
           "local": "¿Estás en {{computer}}? Si su navegador se abrió solo, autoriza allí.",
           "deviceCode": "Código para ChatGPT",
           "grokCode": "Código para Grok",
+          "kiroCode": "Código para Kiro",
           "deviceCodeText": "Escribe este código en la página que se abre.",
           "starting": "Consultando a {{computer}}…",
           "waiting": "Esperando",
@@ -11710,6 +11723,7 @@
             "grok": "Grok inició sesión como {{account}}, una cuenta que ya conectaste. Para usar otra, cierra sesión en la página de Grok e inténtalo de nuevo.",
             "antigravity": "Gemini inició sesión como {{account}}, una cuenta que ya conectaste. Para usar otra, cierra sesión en la página de Google e inténtalo de nuevo.",
             "devin": "Devin inició sesión como {{account}}, una cuenta que ya conectaste. Para usar otra, cierra sesión en la página de Devin e inténtalo de nuevo.",
+            "kiro": "Kiro inició sesión como {{account}}, una cuenta que ya conectaste. Para usar otra, cierra sesión en la página de Kiro e inténtalo de nuevo.",
             "opencode": "Esa clave de OpenCode ya está conectada como {{account}}."
           },
           "startFailed": "{{computer}} no respondió. Inténtalo de nuevo en un momento.",
@@ -16631,6 +16645,7 @@
       "grok": "{{model}} con el plan de Grok",
       "gemini": "{{model}} con el plan de Gemini",
       "devin": "{{model}} con el plan de Devin",
+      "kiro": "{{model}} con el plan de Kiro",
       "zen": "{{model}} con OpenCode",
       "coding": "{{model}} con {{plan}}",
       "claudeOf": "{{model}} con el plan de Claude de {{owner}}",
@@ -16639,6 +16654,7 @@
       "grokOf": "{{model}} con el plan de Grok de {{owner}}",
       "geminiOf": "{{model}} con el plan de Gemini de {{owner}}",
       "devinOf": "{{model}} con el plan de Devin de {{owner}}",
+      "kiroOf": "{{model}} con el plan de Kiro de {{owner}}",
       "zenOf": "{{model}} con el OpenCode de {{owner}}",
       "codingOf": "{{model}} con {{plan}} de {{owner}}",
       "claudeAuto": "Plan de Claude",
@@ -16647,6 +16663,7 @@
       "grokAuto": "Plan de Grok",
       "geminiAuto": "Plan de Gemini",
       "devinAuto": "Plan de Devin",
+      "kiroAuto": "Plan de Kiro",
       "zenAuto": "OpenCode",
       "codingAuto": "{{plan}}",
       "claudeAutoOf": "Plan de Claude de {{owner}}",
@@ -16655,6 +16672,7 @@
       "grokAutoOf": "Plan de Grok de {{owner}}",
       "geminiAutoOf": "Plan de Gemini de {{owner}}",
       "devinAutoOf": "Plan de Devin de {{owner}}",
+      "kiroAutoOf": "Plan de Kiro de {{owner}}",
       "zenAutoOf": "OpenCode de {{owner}}",
       "codingAutoOf": "{{plan}} de {{owner}}",
       "on": "{{line}} en {{computer}}"
@@ -16669,7 +16687,8 @@
       "opencode": "OpenCode",
       "grok": "Grok Build",
       "antigravity": "Antigravity CLI",
-      "devin": "Devin CLI"
+      "devin": "Devin CLI",
+      "kiro": "Kiro CLI"
     },
     "foot": {
       "api": "A través de la API",
@@ -16683,6 +16702,7 @@
     "grokText": "Usa el plan de Grok de quien conectó la computadora.",
     "antigravityText": "Usa el plan de Gemini de quien conectó la computadora.",
     "devinText": "Usa el plan de Devin de quien conectó la computadora.",
+    "kiroText": "Usa el plan de Kiro de quien conectó la computadora.",
     "opencodeText": "Los modelos gratis de OpenCode, o la clave de OpenCode de quien conectó la computadora.",
     "cursorModel": {
       "inPlan": "Incluido en tu plan de Cursor",
@@ -16739,6 +16759,7 @@
       "grok": "Grok Build · {{model}}",
       "antigravity": "Antigravity CLI · {{model}}",
       "devin": "Devin CLI · {{model}}",
+      "kiro": "Kiro CLI · {{model}}",
       "opencode": "OpenCode · {{model}}"
     },
     "mission": {
@@ -20669,6 +20690,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "commands": "los comandos",
         "browser": "el navegador",
         "desktop": "la pantalla",
@@ -20827,6 +20849,7 @@
         "grok": "Grok Build",
         "antigravity": "Antigravity CLI",
         "devin": "Devin CLI",
+        "kiro": "Kiro CLI",
         "opencode": "OpenCode",
         "commands": "Comandos",
         "browser": "Navegador"
@@ -20838,6 +20861,7 @@
         "grok": "Como Claude Code, con una cuenta de Grok. Solo en las carpetas permitidas.",
         "antigravity": "Como Claude Code, con una cuenta de Gemini. Solo en las carpetas permitidas.",
         "devin": "Como Claude Code, con una cuenta de Devin. Solo en las carpetas permitidas.",
+        "kiro": "Como Claude Code, con una cuenta de Kiro. Solo en las carpetas permitidas.",
         "opencode": "Como Claude Code, con los modelos gratis de OpenCode o una clave de OpenCode. Solo en las carpetas permitidas.",
         "commands": "Ejecuta comandos en la Terminal, como pruebas y builds."
       },

@@ -28,6 +28,7 @@ export const FALLBACK_SLOT_KINDS: readonly FallbackSlotKind[] = [
   "grok",
   "antigravity",
   "devin",
+  "kiro",
 ];
 
 export function moveFallbackSlot<T>(list: readonly T[], index: number, direction: -1 | 1): T[] {
@@ -319,8 +320,8 @@ export function buildFallbackCandidates(
           slot,
         });
       }
-      // Devin always uses an explicit connected account; never the computer's own sign-in (ADR doug-0170).
-      if (opt.kind === "devin") continue;
+      // Devin and Kiro always use an explicit connected account; never the computer's own sign-in (ADR doug-0170, doug-0174).
+      if (opt.kind === "devin" || opt.kind === "kiro") continue;
       const ownSlot: AgentFallbackSlot = {
         id: `draft:plan:${opt.kind}:${m.machineId}:own`,
         position: currentSlots.length,

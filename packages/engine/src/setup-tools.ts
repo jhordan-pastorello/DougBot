@@ -1566,7 +1566,7 @@ async function wantedLines(
       .select()
       .from(machineAccounts)
       .where(and(eq(machineAccounts.orgId, ctx.orgId), eq(machineAccounts.status, "active")));
-    // Any plan signed in here (Claude, ChatGPT, Gemini, OpenCode Go, Z.ai, Kimi, Cursor, Grok, Devin) by its name or
+    // Any plan signed in here (Claude, ChatGPT, Gemini, OpenCode Go, Z.ai, Kimi, Cursor, Grok, Devin, Kiro) by its name or
     // its plan's, or "model" for the API; a name that answers to none or to several lists the ones there.
     const found = matchAiAccount(change.ai_account, rows, ownerId);
     if ("error" in found) return found.error;
@@ -1684,7 +1684,7 @@ const CHANGE_PROPERTIES = {
     minLength: 1,
     maxLength: 200,
     description:
-      "The AI it thinks with: a plan signed in here (Claude, ChatGPT/Codex, Gemini, OpenCode Go, Z.ai, Kimi, MiniMax, Cursor, Grok, Devin) by the account's name as inspect_ai lists it, or by its plan when only one answers; \"model\" for the API with its model. Only a plan's owner gives it, to an agent they own. With `model` in the same change, that is the model on this AI: one step, one row.",
+      "The AI it thinks with: a plan signed in here (Claude, ChatGPT/Codex, Gemini, OpenCode Go, Z.ai, Kimi, MiniMax, Cursor, Grok, Devin, Kiro) by the account's name as inspect_ai lists it, or by its plan when only one answers; \"model\" for the API with its model. Only a plan's owner gives it, to an agent they own. With `model` in the same change, that is the model on this AI: one step, one row.",
   },
   budget_usd: { type: "number", minimum: 0, maximum: 100_000, description: "Monthly, in US dollars." },
   budget_default: { type: "boolean", description: "True: back to the workspace's default budget." },

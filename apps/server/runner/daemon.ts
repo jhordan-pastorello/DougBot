@@ -683,7 +683,11 @@ export class RunnerDaemon implements RequestObserver {
       const withGrok = found.grok && models ? { ...found, grok: { ...found.grok, models } } : found;
       // The Devin CLI lists models only for a sign-in: its accounts' here (`AccountManager.devinModels`).
       const devin = this.accounts?.devinModels() ?? [];
-      return withGrok.devin && devin.length ? { ...withGrok, devin: { ...withGrok.devin, models: devin } } : withGrok;
+      const withDevin =
+        withGrok.devin && devin.length ? { ...withGrok, devin: { ...withGrok.devin, models: devin } } : withGrok;
+      // The Kiro CLI too (`AccountManager.kiroModels`).
+      const kiro = this.accounts?.kiroModels() ?? [];
+      return withDevin.kiro && kiro.length ? { ...withDevin, kiro: { ...withDevin.kiro, models: kiro } } : withDevin;
     };
     this.executorsKnown = () => !("known" in exec) || exec.known === true;
     this.executorsFresh = (exec as { fresh?: () => Promise<unknown> }).fresh ?? (async () => this.executors());
@@ -1288,6 +1292,7 @@ export class RunnerDaemon implements RequestObserver {
       grok: "Grok Build",
       antigravity: "Antigravity CLI",
       devin: "Devin CLI",
+      kiro: "Kiro CLI",
       commands: "commands",
       browser: "the browser",
       desktop: "the agents' desktops",

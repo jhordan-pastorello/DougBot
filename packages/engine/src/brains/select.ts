@@ -7,6 +7,7 @@ import {
   DEVIN_PROTOCOL,
   GROK_PROTOCOL,
   isBrainEffort,
+  KIRO_PROTOCOL,
   OPENCODE_ACP_PROTOCOL,
   OPENCODE_PROTOCOL,
   type PlanUsage,
@@ -104,6 +105,7 @@ const KINDS: readonly BrainKind[] = [
   "grok",
   "antigravity",
   "devin",
+  "kiro",
 ];
 const kindOf = (v: unknown): BrainKind => (KINDS.includes(v as BrainKind) ? (v as BrainKind) : "model");
 
@@ -626,7 +628,14 @@ export function computerBrainUnavailable(
       ...pausedUntil,
     };
   }
-  if (kind === "cursor" || kind === "opencode" || kind === "grok" || kind === "antigravity" || kind === "devin") {
+  if (
+    kind === "cursor" ||
+    kind === "opencode" ||
+    kind === "grok" ||
+    kind === "antigravity" ||
+    kind === "devin" ||
+    kind === "kiro"
+  ) {
     const off = toolOff(status, kind);
     if (off) return off;
     if (
@@ -637,6 +646,7 @@ export function computerBrainUnavailable(
         grok: GROK_PROTOCOL,
         antigravity: ANTIGRAVITY_PROTOCOL,
         devin: DEVIN_PROTOCOL,
+        kiro: KIRO_PROTOCOL,
       }[kind]
     ) {
       return {
@@ -703,6 +713,7 @@ export const UNAVAILABLE_CODES: ReadonlySet<string> = new Set([
   "grok_missing",
   "antigravity_missing",
   "devin_missing",
+  "kiro_missing",
   "plan_limit",
   "plan_not_owner",
   "plan_not_shared",
@@ -724,6 +735,7 @@ export const NO_AI_CODES: ReadonlySet<string> = new Set([
   "grok_missing",
   "antigravity_missing",
   "devin_missing",
+  "kiro_missing",
 ]);
 
 /** What the engine runs a turn with. */

@@ -56,7 +56,7 @@ const T3_DEFAULT_IDLE_MS = 30 * 60_000;
 const T3_REDIRECT_URI = "http://127.0.0.1/callback";
 const DOUGBOT_INSTANCE_PREFIX = "dougbot-";
 
-/** T3 Code's driver per account kind; a kind it has no driver for (Devin) is not mirrored. */
+/** T3 Code's driver per account kind; a kind it has no driver for (Devin, Kiro) is not mirrored. */
 const DRIVER_BY_KIND: Partial<Record<AccountKind, string>> = {
   claude_code: "claudeAgent",
   codex: "codex",

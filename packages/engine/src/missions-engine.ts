@@ -136,6 +136,7 @@ const BRAINS: readonly BrainKind[] = [
   "grok",
   "antigravity",
   "devin",
+  "kiro",
 ];
 
 /** Mission columns block 3a adds (`missions.brain`, `missions.brain_model`): read when present. */

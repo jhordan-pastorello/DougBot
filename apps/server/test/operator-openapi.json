@@ -10480,7 +10480,7 @@
           {
             "schema": {
               "type": "string",
-              "enum": ["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin"]
+              "enum": ["claude_code", "codex", "cursor", "opencode", "grok", "antigravity", "devin", "kiro"]
             },
             "required": false,
             "name": "kind",
